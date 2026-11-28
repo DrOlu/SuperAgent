@@ -8,20 +8,24 @@ icon: download
 
 ## Android
 
- **APK**  GitCode APK  ARM64 
+ **APK**  GitCode APK  ARM64  Android 8.0
 
 1.  Android  **APK** 
 2.  APK
 3. “”
 4. 
 
-“” APK 
+“” APK  APK 
 
 ### Google Play
 
  [Google Play](https://play.google.com/store/apps/details?id=com.cherryai.superagent_app)  Android  **Google Play** 
 
 [](https://superagent.ng/download?platform=mobile) Google Play APK  GitHub
+
+{% hint style="warning" %}
+** Android ** Google Play  APK [](backup-and-restore.md) App  App
+{% endhint %}
 
 ## iPhone  iPad
 
@@ -42,11 +46,13 @@ TestFlight  Apple
 
 ## 
 
- 0.3.0  ** → ** Google PlayApp StoreAPK  TestFlight 
+ ** → ** Google PlayApp StoreAPK  TestFlight 
 
-APK  App0.3.0 
+APK  AppSSH App
 
-[](backup-and-restore.md) App
+[](backup-and-restore.md) AppAndroid 
+
+ ** →  → ** [](settings-and-usage.md)
 
 ## 
 

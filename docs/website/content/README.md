@@ -50,7 +50,7 @@ SuperAgent
 
 ## 
 
-[](pre-basic/providers/README.md) · [API ](advanced-basic/developer-tools/api-gateway.md) · [](pre-basic/settings/README.md) · [](pre-basic/data-settings/README.md)
+[](pre-basic/providers/README.md) · [](advanced-basic/developer-tools/api-gateway.md) · [](pre-basic/settings/README.md) · [](pre-basic/data-settings/README.md)
 
 ## 
 

@@ -16,7 +16,7 @@ sources:
  ownership
 [](./remote-agent-access.md)
 [Agent API](../ai/remote-agent-access.md) RPCcheckpoint 
-[API Gateway](./README.md) HTTP  WebSocket 
+[Unified Gateway](./README.md) HTTP  WebSocket 
 
 ## 
 

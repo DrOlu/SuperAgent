@@ -4,7 +4,7 @@ icon: shield-check
 
 # 
 
-
+/
 
 ## 
 
@@ -18,12 +18,16 @@ icon: shield-check
 | iOS  |  |
 |  |  |
 |  |  |
+|  |  |
+| SSH |  |
+| DeepSeek  |  DeepSeek  |
+| AI  |  |
 
 “”
 
 ## 
 
- ****  **** ** → ** 
+ ** → ** 
 
 * **** Token  API Key
 * ****
@@ -52,7 +56,7 @@ API Key
 |  |  |
 |  | [](desktop-sync.md) |
 
- MCP Android  iOS 
+/ App  MCPAndroid  iOS 
 
 <div data-mobile-gallery="single">
 <figure data-mobile-shot="phone"><a href="../assets/mobile/zh/system-permissions.webp"><img src="../assets/mobile/zh/system-permissions.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
@@ -60,7 +64,7 @@ API Key
 
 ## 
 
- ** → **  App [](backup-and-restore.md)
+ ** →  → **  App [](backup-and-restore.md)
 
 [](sharing-and-export.md)HTML  Markdown  App 
 
@@ -74,7 +78,7 @@ API Key
 
  ** →  → **  24 
 
-“”
+“”[ AI ](diagnostics.md)
 
 ## 
 

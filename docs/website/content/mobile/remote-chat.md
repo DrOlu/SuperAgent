@@ -4,7 +4,7 @@ icon: monitor-smartphone
 
 # 
 
- SuperAgent ****  **0.3.0** 
+ SuperAgent **** 
 
 [](desktop-sync.md)
 
@@ -32,12 +32,22 @@ icon: monitor-smartphone
 
  **** 
 
-*  8  1 GB 2 GB
+*  8  1 GiB 2 GiB1 GiB  1024 MiB
 * 
 * 
 * 
 
 [](chat-and-files.md)
+
+## 
+
+ ****
+
+ **2.2.1 **
+
+## 
+
+ [UU ](remote-desktop.md)SuperAgent  UU 
 
 ## 
 

@@ -6,31 +6,29 @@ icon: bot
 
 
 
+ MCP 
+
 ## 
 
-1. 
-2. 
-3. 
-4. “”
+1.  ****
+2.  ****
+3.  **** 
+4.  ** MCP** ****
 5.  ****
 
 
 
 > “”
 
- API Key 
-
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/agent-edit.webp"><img src="../assets/mobile/zh/agent-edit.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-</div>
+ API Key
 
 ## 
 
 ****
 
+**** “”
 
-
-
+ ****
 
 ## 
 
@@ -39,7 +37,7 @@ icon: bot
 |  |  |  |
 |  |  |  |
 
-
+MCP 
 
 ## “”“”
 
@@ -48,45 +46,40 @@ icon: bot
 |  |  |
 |  |  |
 
- Cherry  **** ****
+ **** ****
 
-******iOS **
+********SSH  [SSH](ssh.md)
 
 
 
 ## 
 
- **** 
 
-* 
-*  MCP 
-*  **** ** → ** 
-* 
 
 |  |  |  |
 | --- | --- | --- |
-|  | “”“ 30 ” | iOSAndroid |
-|  | “” | iOS Android  |
+|  | “” | iOSAndroid |
 |  | “” | iOSAndroid  |
+|  | “” | iOS |
 |  | “” | iOSAndroid |
 |  | “” |  |
 
-Android 
+ ** → ** Android 
 
- App[](remote-chat.md)
+ App[](remote-chat.md)[](remote-desktop.md) [SSH](ssh.md) 
 
 ## 
 
-* ****[](web-search.md)
+* **** ** →  →  / ** [](web-search.md)
 * ****Notion  ** → ** [](plugins.md)
-* ** MCP**[](plugins.md)
-* ****[](skills.md)
-* **** ** → **  **** 
+* **MCP** ** MCP**
+* **** ****[](skills.md)
+* **** ** → ** [](image-generation.md)
+
+/MCP[](accounts-and-organizations.md)
 
 ## 
 
+MCP 
 
-
-“”
-
-[ AI ](using-tools.md)[](calendar-and-reminders.md)[](location-and-health.md)[](file-generation.md)
+[ AI ](using-tools.md)

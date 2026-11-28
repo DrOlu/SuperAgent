@@ -20,14 +20,16 @@ icon: wrench
 |  |  MCP  | [](plugins.md) |
 |  |  | [](file-library.md) |
 |  |  | [](skills.md) |
+|  |  SSH  | [SSH ](ssh.md) |
+|  |  | [](voice.md) |
 
 
 
 ## 
 
 1. 
-2.  **** 
-3. 
+2. 
+3.  MCP 
 4. 
 
 
@@ -55,9 +57,11 @@ icon: wrench
 |  | “” |
 | --- | --- |
 |  |  |
-| iOS  |  |
+|  iOS  |  |
 |  |  |
-|  |  |
+| Office  |  |
+| SSH  |  [SSH](ssh.md) |
+|  HTTP |  |
 |  |  |
 |  |  |
 |  | “” |
@@ -68,7 +72,7 @@ icon: wrench
 
 “ CSV”
 
-Code Mode
+Code Mode MCP  MCPOAuth  HTTP 
 
 ## 
 

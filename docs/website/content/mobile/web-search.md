@@ -4,11 +4,11 @@ icon: search
 
 # 
 
- **0.3.0** 
+
 
 ## 
 
-1.  ****
+1. “”
 2. “”“[]”
 3. 
 
@@ -39,7 +39,7 @@ icon: search
 
  ****
 
- Exa MCP  Jina  SearXNGCrawl4AI Querit 
+ Exa MCP  Jina  SearchApiDesearchStepFunSerpKite  Exa  Crawl4AI 
 
 ## 
 

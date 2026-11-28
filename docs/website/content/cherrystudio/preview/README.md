@@ -4,7 +4,7 @@ icon: box-check
 
 # 
 
-SuperAgent  AI  ****  [API ](../../advanced-basic/developer-tools/api-gateway.md)[](../../advanced-basic/automation/channels.md)[](../../advanced-basic/automation/scheduled-heartbeat.md)  AI 
+SuperAgent  AI  ****  [](../../advanced-basic/developer-tools/api-gateway.md)[](../../advanced-basic/automation/channels.md)[](../../advanced-basic/automation/scheduled-heartbeat.md)  AI 
 
 
 

@@ -4,22 +4,31 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-11-03 16:01:16 UTC / 2026-11-04 00:01:16 CST ()
+> ****: 2026-11-27 17:59:10 UTC / 2026-11-28 01:59:10 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,,;in:5:=,=,=;out:6:=">
 
 |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
 | Qwen Image<br><code>qwen-image</code> | alibaba | - | - |  |  |  |
+| Qwen Image 2.0<br><code>qwen-image-2-0</code> | alibaba | - | - |  |  |  |
+| Qwen Image 2.0 Pro<br><code>qwen-image-2-0-pro</code> | alibaba | - | - |  |  |  |
+| Qwen Image 2.1 Pro<br><code>qwen-image-2-1-pro</code> | alibaba | - | - |  |  |  |
+| Qwen Image 2.1 Turbo<br><code>qwen-image-2-1-turbo</code> | alibaba | - | - |  |  |  |
 | Qwen Image 3.0<br><code>qwen-image-3-0</code> | alibaba | - | - |  |  |  |
 | Qwen Image 3.0 Pro<br><code>qwen-image-3-0-pro</code> | alibaba | - | - |  |  |  |
 | Qwen Image Edit<br><code>qwen-image-edit</code> | alibaba | - | - |  |  |  |
+| Qwen Image Edit Max<br><code>qwen-image-edit-max</code> | alibaba | - | - |  |  |  |
+| Qwen Image Edit Plus<br><code>qwen-image-edit-plus</code> | alibaba | - | - |  |  |  |
+| Qwen Image Max<br><code>qwen-image-max</code> | alibaba | - | - |  |  |  |
+| Qwen Image Plus<br><code>qwen-image-plus</code> | alibaba | - | - |  |  |  |
 | Qwen: Qwen Image 3<br><code>qwen-image-3</code> | alibaba | - | - |  |  |  |
 | Qwen: Qwen Image 3 Pro<br><code>qwen-image-3-pro</code> | alibaba | - | - |  |  |  |
 | wan2-6-t2i<br><code>wan2-6-t2i</code> | alibaba | - | - |  |  |  |
 | wan2.6-image<br><code>wan2-6-image</code> | alibaba | - | - |  |  | - |
 | wan2.7-image<br><code>wan2-7-image</code> | alibaba | - | - |  |  |  |
 | wan2.7-image-pro<br><code>wan2-7-image-pro</code> | alibaba | - | - |  |  |  |
+| Z-Image Turbo<br><code>z-image-turbo</code> | alibaba | - | - |  |  |  |
 | Flux 2 Flex<br><code>flux-2-flex</code> | black-forest-labs | - | - |  |  |  |
 | Flux 2 Pro<br><code>flux-2-pro</code> | black-forest-labs | <span title="67,300">67.3K</span> | <span title="67,300">67.3K</span> |  |  |  |
 | Flux Schnell<br><code>flux-fast-schnell</code> | black-forest-labs | 512 | - |  |  |  |
@@ -53,6 +62,7 @@
 | Doubao Seedream 4 5<br><code>doubao-seedream-4-5</code> | bytedance | - | - |  |  |  |
 | Doubao Seedream 5.0 Lite<br><code>doubao-seedream-5-0-lite</code> | bytedance | - | - |  |  |  |
 | Doubao Seedream 5.0 Pro<br><code>doubao-seedream-5-0-pro</code> | bytedance | - | - |  |  |  |
+| Doubao Seedream 5.5<br><code>doubao-seedream-5-5</code> | bytedance | - | - |  |  |  |
 | Seedream 4.0<br><code>seedream-4-0</code> | bytedance | - | - |  |  |  |
 | Seedream 4.5<br><code>seedream-4-5</code> | bytedance | - | - |  |  |  |
 | Seedream 5.0 Lite<br><code>seedream-5-0-lite</code> | bytedance | - | - |  |  |  |
@@ -89,6 +99,10 @@
 | Kolors<br><code>kolors</code> | kling | - | - |  |  |  |
 | Luma Photon<br><code>photon</code> | luma | - | - |  |  |  |
 | Luma Photon Flash<br><code>photon-flash</code> | luma | - | - |  |  |  |
+| Meta: Muse Image<br><code>muse-image</code> | meta | - | - |  |  |  |
+| Muse Image 1.0<br><code>muse-image-1-0</code> | meta | - | - |  |  |  |
+| Microsoft AI: MAI-Image-2.7<br><code>mai-image-2-7</code> | microsoft | - | - |  |  |  |
+| Microsoft AI: MAI-Image-2.7 Flash<br><code>mai-image-2-7-flash</code> | microsoft | - | - |  |  |  |
 | MicrosoftAI: MAI-Image-2.5<br><code>mai-image-2-5</code> | microsoft | - | - |  |  |  |
 | MicrosoftAI: MAI-Image-2.5 Pro<br><code>mai-image-2-5-pro</code> | microsoft | - | - |  |  |  |
 | MicrosoftAI: MAI-Image-2.6<br><code>mai-image-2-6</code> | microsoft | - | - |  |  |  |
@@ -101,6 +115,8 @@
 | GPT Image 1.5<br><code>gpt-image-1-5</code> | openai | - | - |  |  |  |
 | GPT Image 2.5 Flare<br><code>gpt-image-2-5-flare</code> | openai | - | - |  |  |  |
 | GPT Image 2.5 Sunburst<br><code>gpt-image-2-5-sunburst</code> | openai | - | - |  |  |  |
+| GPT Image 2.6 Flare<br><code>gpt-image-2-6-flare</code> | openai | - | - |  |  |  |
+| GPT Image 2.6 Sunburst<br><code>gpt-image-2-6-sunburst</code> | openai | - | - |  |  |  |
 | GPT-Image-1<br><code>gpt-image-1</code> | openai | - | - |  |  |  |
 | GPT-Image-1-Mini<br><code>gpt-image-1-mini</code> | openai | - | - |  |  |  |
 | GPT-Image-2<br><code>gpt-image-2</code> | openai | - | - |  |  |  |
@@ -135,7 +151,6 @@
 | Hunyuan Image 3.0<br><code>hy-image-v3-0</code> | tencent | - | - |  |  |  |
 | Hunyuan Image Lite<br><code>hy-image-lite</code> | tencent | - | - |  |  |  |
 | Arrow 1.1<br><code>arrow-1-1</code> | vercel | <span title="131,072">128K</span> | <span title="131,072">128K</span> |  |  |  |
-| Muse Image 1.0<br><code>muse-image-1-0</code> | vercel | - | - |  |  |  |
 | Vidu Q1<br><code>viduq1</code> | vidu | - | - |  |  |  |
 | Vidu Q2<br><code>viduq2</code> | vidu | - | - |  |  |  |
 | Grok Imagine Image<br><code>grok-imagine-image</code> | xai | <span title="16,000">16K</span> | - |  |  |  |

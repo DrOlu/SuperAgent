@@ -91,6 +91,6 @@ TelegramQQDiscord  Slack
 
 <summary></summary>
 
- ID API 
+ ID
 
 </details>

@@ -15,6 +15,23 @@ How SuperAgent stacks up against other AI apps you might already be using.
 * [SuperAgent vs Manus: local or cloud AI agent?](https://superagent.ng/resources/articles/manus)
 * [A ChatGPT desktop app alternative that runs every model](https://superagent.ng/resources/articles/chatgpt-desktop-app)
 * [LM Studio alternative: local and cloud models in one app](https://superagent.ng/resources/articles/lm-studio)
+* [SuperAgent vs Chatbox: which AI desktop client fits you?](https://superagent.ng/resources/articles/chatbox)
+* [Claude desktop app vs SuperAgent: Claude and every other model in one app](https://superagent.ng/resources/articles/claude-desktop-app)
+
+## Tutorials
+
+Step-by-step guides to getting things done with SuperAgent.
+
+* [How to run DeepSeek locally with Ollama and SuperAgent](https://superagent.ng/resources/articles/deepseek-local)
+
+## Use Cases
+
+Get specific work done with SuperAgent.
+
+* [AI translation app: selected text, documents and PDFs](https://superagent.ng/resources/articles/ai-translation)
+* [What is MCP? Using MCP tools in SuperAgent](https://superagent.ng/resources/articles/mcp)
+* [Build a local AI knowledge base on your computer](https://superagent.ng/resources/articles/ai-knowledge-base)
+* [AI office assistant for documents, spreadsheets and reports](https://superagent.ng/resources/articles/ai-office-assistant)
 
 ## Use Popular Models in One App
 

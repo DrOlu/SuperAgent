@@ -24,9 +24,9 @@ icon: circle-question
 
 <details>
 
-<summary> API </summary>
+<summary></summary>
 
-→API 
+→
 
 </details>
 

@@ -8,7 +8,7 @@ icon: circle-help
 
 ## 
 
-SuperAgent  API Key [](desktop-sync.md)[](quick-start.md)
+ CherryAI App  API [](accounts-and-organizations.md)[](desktop-sync.md)[](quick-start.md)
 
  API
 
@@ -58,13 +58,13 @@ SuperAgent  API Key [](desktop-sync.md)[](quick-start.md)
 
 ## 
 
-“”
+ 30 MiB
 
  PDF [](chat-and-files.md)
 
 ## 
 
-
+“ → ”
 
  ** → ** [](web-search.md)[](plugins.md)
 
@@ -76,7 +76,7 @@ SuperAgent  API Key [](desktop-sync.md)[](quick-start.md)
 
 ## 
 
-[](chat-and-files.md)
+[](conversation-branches.md)
 
 ## “”
 
@@ -84,7 +84,7 @@ SuperAgent  API Key [](desktop-sync.md)[](quick-start.md)
 
 ## 
 
- HTML  Markdown
+/ HTML  Markdown HTML 
 
 [](sharing-and-export.md)
 
@@ -121,7 +121,16 @@ SuperAgent  API Key [](desktop-sync.md)[](quick-start.md)
 |  | [](translation.md) |
 | MCP  | [](plugins.md) |
 |  |  |
-|  | [](installation.md) |
+| SSH  | [](installation.md) |
+|  | /[](accounts-and-organizations.md) |
+|  DeepSeek  | [](deepseek-import.md) |
+|  | [](remote-chat.md) |
+
+##  AI 
+
+ **** AI
+
+[ AI ](diagnostics.md)
 
 ## 
 

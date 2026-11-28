@@ -13,7 +13,7 @@ SuperAgent  ****  ** /  /  /  / **
 |  | [](../providers/) | API  Key  |
 |  | [](default-models.md) |  /  /  |
 |  | [](local-models.md) |  OCR  |
-| API  | [API ](../../advanced-basic/developer-tools/api-gateway.md) |  OpenAI  API |
+| | [](../../advanced-basic/developer-tools/api-gateway.md) |  OpenAI  API |
 
 ### 
 

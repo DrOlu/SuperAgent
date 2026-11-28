@@ -96,9 +96,9 @@ MCP MCP
 
 <details>
 
-<summary>MCP  API </summary>
+<summary>MCP </summary>
 
-MCP  SuperAgentAPI  SuperAgent  API 
+MCP  SuperAgent SuperAgent  API 
 
 </details>
 

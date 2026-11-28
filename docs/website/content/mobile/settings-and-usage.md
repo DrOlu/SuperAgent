@@ -4,91 +4,77 @@ icon: settings
 
 # 
 
-
-
-## 
-
- ** → ** 
-
-* 
-* 
-* 
-* 
-
-
-
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/settings-home.webp"><img src="../assets/mobile/zh/settings-home.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/general-settings.webp"><img src="../assets/mobile/zh/general-settings.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-</div>
+DeepSeek  ** → **
 
 ## 
 
- ** → ** 
-
-* ****
-* ****
-* ****[](translation.md)
+ ** → ** [](sharing-and-export.md)
 
 
-
-[](model-management.md)
-
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/default-model.webp"><img src="../assets/mobile/zh/default-model.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-</div>
-
-## 
-
- **AI **
-
-**Token**
-
-
-
-* 
-* 
-* 
-* 
-
-
-
-## 
-
- ** → **
 
 |  |  |
 | --- | --- |
-| iPhone / iPad |  |
-| Android |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
 |  |  |
 
- SuperAgent 
-
-
-
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/notifications.webp"><img src="../assets/mobile/zh/notifications.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-</div>
+[](conversation-branches.md)
 
 ## 
 
+ ** → ** [](translation.md)
 
 
 
+[](accounts-and-organizations.md)
 
-iOS [](remote-chat.md)
+## 
+
+ **AI ** 
+
+**Token**
+
+* 
+* 
+* 
+*  App 
+
+ CherryAI 
+
+## 
+
+ ** → ** 
+
+|  |  |
+| --- | --- |
+|  |  |
+| Android  |  |
+| iPhone / iPad  | **** |
+|  |  |
 
 
+
+ App 
+
+## 
+
+****
+
+
+
+[](remote-chat.md)[](voice.md)
 
 ## 
 
 * ** →  → **[](chat-and-files.md)
-* ** → **[](backup-and-restore.md)
-* ** → ** ID
+* ** →  → **[](backup-and-restore.md)
+* ** →  →  DeepSeek **[](deepseek-import.md)
+* ** →  → **
+* ** → **[](voice.md)
+* ** → **[](diagnostics.md)
 
 ## 
 
-** → ** ** → ** 
-
-[](data-privacy.md)
+************[](data-privacy.md)

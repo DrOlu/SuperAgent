@@ -53,7 +53,7 @@ V2  [V1  V2](v1-to-v2-migration.md)
 
 <summary>API </summary>
 
-* API Gateway  `provider::model`  `provider:model`
+*   `provider::model`  `provider:model`
 * Knowledge API  V2 
 * MCP-over-HTTP  MCP
 * SSE  HTTP  HTTP  SSE 

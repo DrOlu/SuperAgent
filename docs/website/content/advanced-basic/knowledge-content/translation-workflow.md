@@ -49,7 +49,7 @@ icon: language
 {% step %}
 #### 2. 
 
-PDF  API → BabelDOC
+PDF → BabelDOC
 {% endstep %}
 
 {% step %}

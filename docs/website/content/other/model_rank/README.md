@@ -10,8 +10,11 @@
 * [](text.md) Arena AI 
 * [](search.md) / 
 * [](vision.md)
+* [](document.md)
 * [ / Web ](code-webdev.md) Web HTML/CSS/JS
 * [](text-to-image.md)
+* [](image-edit-single.md)
+* [](text-to-video.md)
 
 ***
 

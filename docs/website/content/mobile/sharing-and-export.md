@@ -4,28 +4,21 @@ icon: share-2
 
 # 
 
-
+ ****  ****
 
 ## 
 
-1. 
+1. ****
 2. 
-3. 
-4. 
-5. 
+3.  **128 **
+4.  ****HTML  Markdown
+5.  ****  ****
 
-****
-
- 128 
-
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/share.webp"><img src="../assets/mobile/zh/share.webp" alt=" →  → HTML  Markdown"></a><figcaption><p><strong>iPhone </strong> ·  →  → HTML  Markdown</p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/share-formats.webp"><img src="../assets/mobile/zh/share-formats.webp" alt="HTML  Markdown"></a><figcaption><p><strong>iPhone</strong> · HTML  Markdown</p></figcaption></figure>
-</div>
+ HTML / Markdown 
 
 ## 
 
-HTML  Markdown “”[](translation.md)
+[](translation.md)
 
 ## 
 
@@ -35,59 +28,53 @@ HTML  Markdown “”[](translation.md)
 | HTML |  |  |
 | Markdown |  |  |
 
-HTML  Markdown
+**“ / ”**  3600  1080 × 10800  HTML / Markdown
 
  HTML 
 
 ## 
 
-“ HTML  Markdown” HTML  Markdown
+HTMLMarkdown 
 
 ## 
 
- **** 
+**** “”
 
-HTML 
+[](diagnostics.md)
 
 ## Markdown 
 
- PNGJPEG  Markdown  Markdown  HTML 
-
- GIFWebP 
+GIFWebP [](image-generation.md)
 
 
 
 ## 
 
- HTMLHTML  Markdown
+** HTML  Markdown**
 
 
-
-****
 
 ## 
 
- ** →  → **
+** →  → ** 
+
+ **** HTML / Markdown “”“”
 
 ## 
 
- ****MarkdownHTMLPDFDOCXXLSX  PPTX 
+ ****  HTML /PPT 
 
+* **** ****
 * 
-* ****
-* HTML 
+* 
 * 
 
 ##  HTML 
 
- HTML  ****  ** PPT**
+ HTML **** ** /  / PPT** [HTML  PPT](html-export.md)
 
-PPTX****
-
- SuperAgent 
-
-[](backup-and-restore.md)[](file-library.md)
+ PPTX [ Office ](file-generation.md)
 
 ## 
 
-[](file-generation.md)HTML [ PPT](html-export.md) PPT 
+ App [](backup-and-restore.md)[](file-library.md)

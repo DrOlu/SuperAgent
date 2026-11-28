@@ -4,7 +4,7 @@ icon: folder-open
 
 # 
 
- **** **0.3.0**  30 
+ **** 30 
 
 ## 
 
@@ -12,6 +12,8 @@ icon: folder-open
 2. 
 3. 
 4. 
+
+ HTML [](sharing-and-export.md)
 
 
 
@@ -24,7 +26,7 @@ icon: folder-open
 
 ****
 
-1. 
+1.  ** → ** 
 2. 
 3. 
 
@@ -36,12 +38,7 @@ icon: folder-open
 * 
 * 
 
-[](remote-chat.md)
-
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/workspace-link.webp"><img src="../assets/mobile/zh/workspace-link.webp" alt="“” AI "></a><figcaption><p><strong>iPhone </strong> · “” AI </p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/workspace-shared.webp"><img src="../assets/mobile/zh/workspace-shared.webp" alt=""></a><figcaption><p><strong>iPhone </strong> · </p></figcaption></figure>
-</div>
+/[](remote-chat.md)
 
 ##  AI 
 
@@ -55,7 +52,7 @@ icon: folder-open
 
 ## 
 
-MarkdownHTMLPDFDOCXXLSX  PPTX 
+MarkdownHTMLRTFPDFDOCXXLSX  PPTX Word  200% Office [](voice.md)
 
 [](file-generation.md)
 

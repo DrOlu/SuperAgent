@@ -15,6 +15,23 @@ icon: compass
 * [SuperAgent VS. Manus AI Agent  AI Agent](https://cherryai.com.cn/resources/articles/manus)
 * [ChatGPT ](https://cherryai.com.cn/resources/articles/chatgpt-desktop-app)
 * [LM Studio ](https://cherryai.com.cn/resources/articles/lm-studio)
+* [SuperAgent vs Chatbox AI ](https://cherryai.com.cn/resources/articles/chatbox)
+* [Claude Code Claude ](https://cherryai.com.cn/resources/articles/claude-code)
+
+## 
+
+ SuperAgent 
+
+* [DeepSeek Ollama + SuperAgent](https://cherryai.com.cn/resources/articles/deepseek-local)
+
+## 
+
+ SuperAgent 
+
+* [AI  PDF ](https://cherryai.com.cn/resources/articles/ai-translation)
+* [MCP  SuperAgent  MCP ](https://cherryai.com.cn/resources/articles/mcp)
+* [AI ](https://cherryai.com.cn/resources/articles/ai-knowledge-base)
+* [AI  AI ](https://cherryai.com.cn/resources/articles/ai-office-assistant)
 
 ## 
 

@@ -10,7 +10,7 @@ icon: monitor-smartphone
 
 ## 
 
-1.  Wi-Fi SuperAgent 
+1. 
 2.  ****
 3.  ** →  → **
 4. 
@@ -20,6 +20,12 @@ icon: monitor-smartphone
 <div data-mobile-gallery="single">
 <figure data-mobile-shot="phone"><a href="../assets/mobile/zh/device-connections.webp"><img src="../assets/mobile/zh/device-connections.webp" alt=" → "></a><figcaption><p><strong>iPhone</strong> ·  → </p></figcaption></figure>
 </div>
+
+## 
+
+ HTTPS
+
+
 
 ## 
 
@@ -52,7 +58,7 @@ icon: monitor-smartphone
 * **** API Key HTTP 
 * ****
 
-0.3.0  HTTP  LM Studio  Ollama 
+ HTTP  LM Studio  Ollama 
 
 `localhost`  `127.0.0.1` 
 

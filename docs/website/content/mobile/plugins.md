@@ -18,7 +18,7 @@ icon: plug
 
 “[]”
 
-
+** → ** 
 
 <div data-mobile-gallery="single">
 <figure data-mobile-shot="phone"><a href="../assets/mobile/zh/plugins.webp"><img src="../assets/mobile/zh/plugins.webp" alt=" MCP "></a><figcaption><p><strong>iPhone</strong> ·  MCP </p></figcaption></figure>
@@ -103,17 +103,21 @@ Notion  Notion
 
 ##  MCP 
 
-**MCP** 0.3.0 ** →  → MCP  → **
+**MCP**** →  → MCP  → **SSH  [SSH ](ssh.md) SSH  MCP 
 
 1.  `https://`
 2.  **OAuth**
 3.  `=`  `Authorization=Bearer `OAuth  App 
 4. 
-5. 
+5.  ** MCP**
 
 OAuth  ID  OAuth  Authorization 
 
- `npx`  `uvx` 0.3.0  iOS  HTTP OAuth 
+ `npx`  `uvx`  iOS  HTTP OAuth 
+
+
+
+ HTTP/HTTPS  MCP OAuth
 
 
 

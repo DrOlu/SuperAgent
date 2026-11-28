@@ -4,74 +4,79 @@ icon: file-text
 
 # 
 
-
+ WordExcelPowerPoint ****
 
 ## 
 
-****
+
 
 >  Markdown “.md”
 
-Markdown  `.txt`
+> “.xlsx”
 
  **** 
-
-“”
 
 ## 
 
 |  |  |  |
 | --- | --- | --- |
-|  | TXT | “.txt” |
-|  | Markdown | “.md” |
-|  | CSV | “.csv” |
-|  | HTML | “ HTML .html” |
+|  | TXTMarkdown |  |
+|  | CSV |  |
+|  | DOCX |  Word  |
+|  | XLSX |  Excel  |
+|  | PPTX |  |
+|  | HTML | [ PPT](html-export.md) |
 
- 1 MB** `.docx``.xlsx`  `.pptx` Office ** CSV 
+“” UTF-8  **1 MiB1024 × 1024 **Office  `.docx``.xlsx`  `.pptx` 
 
- PPT  HTML [HTML  PPT](html-export.md)
+ PPTX  HTML  PPTX 
 
 ## 
 
-“ notes/.md”[](file-library.md)
+ ** → ** “ notes/.md”
+
+[](file-library.md)
 
 ##  AI 
 
-1.  ** → **
+1.  ** → ** 
 2. 
 3. 
 
 
 
-> .csv“” 1  2
+>  Word 
 
-> .md “”“”
+>  Excel “” B5 
 
-PDFWordExcel “ Markdown ”[](chat-and-files.md)
+ WordExcel  PowerPoint 
+
+PDF  PDF 
 
 ### 
 
-*  `v2` 
+* 
+* 
 * 
 
- SuperAgent 
+
 
 ### 
 
+ Office 
+
+## 
+
+
+
+Office Excel “”
+
 
 
 ## 
 
-“”
+ **** Word 
 
-[](file-library.md)
+**** ****  ****[](sharing-and-export.md)
 
-## 
-
- ****
-
- **** 
-
- App [](sharing-and-export.md)
-
- **** [](using-tools.md)
+ App  Office /[](using-tools.md)

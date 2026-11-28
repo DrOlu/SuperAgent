@@ -4,32 +4,27 @@ icon: presentation
 
 # HTML  PPT
 
-HTML  SuperAgent  HTML  PPT
+ HTML  PPT WordExcelPowerPoint [](file-generation.md)
 
 ##  HTML 
 
 
 
->  HTML  16:9 “.html” class="slide" 
+>  HTML  16:9“.html” class="slide" 
 
-
-
- ****  HTML [](file-generation.md)
+ **** 
 
 ##  PPT
 
-1.  HTML 
-2.  ****
-3.  ****  ** PPT**
-4.  ****
-5. 
+1.  HTML ****
+2. 
+3.  HTML  ** /  / PPT**
+4. 
+5.  ****  ****
 
- PNG  PPTX  **** 
+**** 
 
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/html-preview.webp"><img src="../assets/mobile/zh/html-preview.webp" alt=" HTML"></a><figcaption><p><strong>iPhone</strong> ·  HTML</p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/html-export-menu.webp"><img src="../assets/mobile/zh/html-export-menu.webp" alt=" PPT"></a><figcaption><p><strong>iPhone</strong> ·  PPT</p></figcaption></figure>
-</div>
+PPT  HTML 
 
 ## 
 
@@ -38,24 +33,22 @@ HTML  SuperAgent  HTML  PPT
 | PNG |  |  HTML  |
 | PPTPPTX |  |  16:9  |
 
-**PPT **  HTML HTML 
 
- HTML  16:9 
 
-PPT 
+[](sharing-and-export.md) HTML 
 
 ## 
 
- ** →  → ** PPT 
+ ** →  → ** **** 
 
  HTML PPT 
 
 ## 
 
-* ** HTML**Markdown
-* **** HTML
-* ****
-* ****PPT  64 
-* **** App 
+*  HTML 
+*  HTML
+* 
+* PPT  64 
+* 
 
  HTML 

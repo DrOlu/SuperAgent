@@ -63,6 +63,7 @@
   * [](advanced-basic/agent.md)
   * [](advanced-basic/agent-workspace/README.md)
     * [](advanced-basic/agent-workspace/create-agent.md)
+    * [](advanced-basic/agent-workspace/local-agents.md)
     * [](advanced-basic/agent-workspace/workspaces-tasks-files.md)
     * [](advanced-basic/agent-workspace/models-image.md)
     * [ MCP](advanced-basic/agent-workspace/tools-knowledge-skills-mcp.md)
@@ -115,7 +116,7 @@
     * ****
       * [](pre-basic/settings/default-models.md)
       * [](pre-basic/settings/local-models.md)
-      * [API ](advanced-basic/developer-tools/api-gateway.md)
+      * [](advanced-basic/developer-tools/api-gateway.md)
     * ****
       * [](pre-basic/websearch/README.md)
         * [](pre-basic/websearch/free-search.md)
@@ -161,8 +162,11 @@
     * [](other/model_rank/text.md)
     * [](other/model_rank/search.md)
     * [](other/model_rank/vision.md)
+    * [](other/model_rank/document.md)
     * [ / Web ](other/model_rank/code-webdev.md)
     * [](other/model_rank/text-to-image.md)
+    * [](other/model_rank/image-edit-single.md)
+    * [](other/model_rank/text-to-video.md)
 * ****
   * [](question-contact/questions.md)
   * [](knowledge-base/troubleshooting.md)
@@ -185,8 +189,11 @@
   * [](mobile/README.md)
   * [](mobile/installation.md)
   * [](mobile/quick-start.md)
+  * [](mobile/accounts-and-organizations.md)
 * ****
   * [](mobile/chat-and-files.md)
+  * [](mobile/conversation-branches.md)
+  * [](mobile/voice.md)
   * [](mobile/translation.md)
   * [](mobile/file-library.md)
   * [](mobile/file-generation.md)
@@ -198,6 +205,8 @@
   * [](mobile/agents-and-tools.md)
   * [](mobile/skills.md)
   * [](mobile/remote-chat.md)
+  * [UU ](mobile/remote-desktop.md)
+  * [SSH ](mobile/ssh.md)
   * [ AI ](mobile/using-tools.md)
   * [](mobile/calendar-and-reminders.md)
   * [](mobile/location-and-health.md)
@@ -207,10 +216,12 @@
   * [](mobile/model-management.md)
   * [](mobile/model-updates.md)
   * [](mobile/desktop-sync.md)
+  * [ DeepSeek ](mobile/deepseek-import.md)
   * [](mobile/backup-and-restore.md)
   * [](mobile/data-privacy.md)
   * [](mobile/settings-and-usage.md)
 * ****
+  * [ AI ](mobile/diagnostics.md)
   * [](mobile/troubleshooting.md)
 * ****
   * [](mobile/development.md)

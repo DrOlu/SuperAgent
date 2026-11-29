@@ -66,7 +66,7 @@ SuperAgent  PATH
  Claude Code 
 
 * 
-*  FableOpusSonnetHaiku  Subagent1M
+*  FableOpusSonnetHaiku  Subagent1M SonnetHaiku /SDK 0.3.284+ 
 
 
 

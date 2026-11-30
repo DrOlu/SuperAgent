@@ -27,9 +27,8 @@ API Key
 
 
 
-1. 
-2.  Token 
-3. 
+1.  Token 
+2. 
 
 API Key
 
@@ -37,7 +36,7 @@ API Key
 
 #### 
 
- SuperAgent SuperAgent 
+SuperAgent 
 
 #### 
 

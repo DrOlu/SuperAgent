@@ -203,24 +203,28 @@ describe('AboutSettings repository entry', () => {
   })
 
   it.each([
-    ['zh-CN', 'https://cherryai.com.cn'],
-    ['zh-TW', 'https://cherryai.com.cn'],
-    ['en-US', 'https://superagent.ng'],
-    ['ja-JP', 'https://superagent.ng']
-  ])('opens the language-specific official website for %s', async (language, expectedUrl) => {
-    const previousLanguage = i18n.language
-    await i18n.changeLanguage(language)
-    try {
-      const user = userEvent.setup()
-      await renderAboutSettings()
+    ['zh-CN', 'https://cherryai.com.cn', 'https://enterprise.superagent.ng'],
+    ['zh-TW', 'https://cherryai.com.cn', 'https://enterprise.superagent.ng'],
+    ['en-US', 'https://superagent.ng', 'https://enterprise.superagent.ng/'],
+    ['ja-JP', 'https://superagent.ng', 'https://enterprise.superagent.ng/']
+  ])(
+    'opens the language-specific official and enterprise websites for %s',
+    async (language, officialUrl, enterpriseUrl) => {
+      const previousLanguage = i18n.language
+      await i18n.changeLanguage(language)
+      try {
+        const user = userEvent.setup()
+        await renderAboutSettings()
 
-      for (const button of screen.getAllByRole('button', { name: 'settings.about.website.button' })) {
-        await user.click(button)
+        for (const button of screen.getAllByRole('button', { name: 'settings.about.website.button' })) {
+          await user.click(button)
+        }
+
+        expect(mocks.request).toHaveBeenCalledWith('system.shell.open_external_website', officialUrl)
+        expect(mocks.request).toHaveBeenCalledWith('system.shell.open_external_website', enterpriseUrl)
+      } finally {
+        await i18n.changeLanguage(previousLanguage)
       }
-
-      expect(mocks.request).toHaveBeenCalledWith('system.shell.open_external_website', expectedUrl)
-    } finally {
-      await i18n.changeLanguage(previousLanguage)
     }
-  })
+  )
 })

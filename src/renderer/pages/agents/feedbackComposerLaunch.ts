@@ -6,7 +6,7 @@ const FEEDBACK_SKILL = { name: 'superagent-feedback', filename: 'superagent-feed
 const FEEDBACK_DRAFT_TEXT = 'Use the superagent-feedback skill.'
 export const FEEDBACK_INTENT_GUARD_TTL_MS = 5 * 60 * 1000
 
-export type FeedbackComposerLaunch = Omit<AgentComposerLaunchOptions, 'onSent'> & { sessionId: string }
+export type FeedbackComposerLaunch = Omit<AgentComposerLaunchOptions, 'onQueued' | 'onSent'> & { sessionId: string }
 
 export function getFeedbackIntentGuardCacheKey(tabId: string): string {
   return `agent-feedback-intent-${tabId}`

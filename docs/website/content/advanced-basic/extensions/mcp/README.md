@@ -23,7 +23,7 @@ MCP SuperAgent  MCP
 
 →MCP→MCP →
 
- JSON  JSON `mcp-servers.json` `__proto__`  JSON 
+ JSON  JSON `mcp-servers.json` `-2`  `__proto__`  JSON 
 
 URLJSON 
 

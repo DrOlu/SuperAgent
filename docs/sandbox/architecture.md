@@ -15,6 +15,7 @@ sources:
   - packages/sandbox/src/diagnostics
   - packages/sandbox/src/cli/lab.ts
   - src/main/services/SandboxService.ts
+  - src/main/services/SandboxDiagnosticsService.ts
   - src/shared/ipc/schemas/sandbox.ts
   - src/renderer/components/sandbox/SandboxDialog.tsx
 ---
@@ -23,7 +24,7 @@ sources:
 
 **Cherry  RPCMXC **  `@cherrystudio/sandbox`  macOS Seatbelt  Windows ProcessContainerCLI Windows  deny  Seatbelt C supervisor 
 
- private `0.0.1` Cherry Electron  `SandboxService`  →  IPC JavaScript Electron 44.9.3  Node 24.22.0 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
+ private `0.0.1` Cherry Electron  `SandboxService` `WindowManager`  `MXC_FFI_DIR``SandboxManager`  spec  →  `SandboxDiagnosticsService``@DependsOn(['SandboxService', 'WindowManager'])` IPC JavaScript Electron 45.2.2  Node 24 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
 
  IPC  Electron  Node  30  64 KiB  renderer  owner CommonJS  32,768  Windows SDK  Koffi  `MXC_FFI_DIR`  Python  RPC  guest
 
@@ -100,7 +101,7 @@ RPC  `vscode-jsonrpc@9.0.3` MXC  RPC  lease Node  MXC SDK API
 | network deny | ingress  egress  Unix socket  |
 | network proxy | macOS egress  host/port  HTTP/CONNECTWindows  |
 
- `proxy-chain` lease  IP CONNECT  TCP  TLS MXC 
+ `proxy-chain` lease  `ipaddr.js`  Clash/Surge TUN fake-IP  `198.18.0.0/15` IP  `upstreamProxyUrl`  IP  `effectivePolicy`  `proxy-chain`  DNS  DNS  `effectivePolicy.limitations` CONNECT  TCP  TLS MXC 
 
 MXC `effectivePolicy.runtimeAccess` `limitations` Unix socket2026-10-12 
 
@@ -135,13 +136,13 @@ sequenceDiagram
 
 Node  `/rpc` Python  SDKPython  RPC 
 
- peer  32 32  handler 5  32 KiB handler  5 schema 
+ peer  `BoundedMessageReader`  `BoundedMessageWriter`  `RpcLimits` 4 MiB 4 KiB 8 MiB 64 /handler30  handler 10 1000 / `notify`/`on` `requestStream`/`handleStream`  `RpcError` `outcome: 'not-dispatched' | 'unknown' | 'response-received'``channel: 'stdio'`  `stdout` RPC  `outputBytes`  `stderr` 
 
-`timeoutMs`  `1..2147483647`  Node  1ms
+ `outcome: 'not-dispatched'` `outcome: 'unknown'``timeoutMs`  `1..2147483647`  Node  1ms
 
 ## 5. 
 
-`start()`  `ready`  RPC ready  MXC  guest 
+`start()`  `ready`  RPC`channel: 'stdio'`  `ready`  MXC  guest  `sandbox.hello` → `sandbox.ready`  `startupTimeoutMs`  `sandbox.shutdown`  `lease.terminate`  `stopGraceMs` `child.kill()`
 
  `starting`  `running` `stop()`  `stopping` terminate  cleanup `stopped` `failed`manager `completion`  `stop()`  `snapshot().lastCompletion` 
 
@@ -156,7 +157,7 @@ Node  `/rpc` Python  SDKPython  RPC
 | cleanup |  SDK  |
 | issues |  |
 
-`tree: unverified`  `cleanup: complete` I/O `stopGraceMs` `cleanupTimeoutMs`  SDK `dispose()`
+`tree: unverified`  `cleanup: complete` `stopGraceMs``stopTimeoutMs`I/O `cleanupTimeoutMs`  SDK `dispose()`
 
 ## 6. 
 

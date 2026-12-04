@@ -34,7 +34,7 @@ SuperAgent  **60+ ** ****[](README.md)
 |  |  |  |  |
 |---|---|---|---|
 | **DeepSeek** |  | [deepseek.com](https://platform.deepseek.com/) | [→](deepseek.md) |
-| **Moonshot AI (Kimi)** |  200  | [moonshot.cn](https://platform.moonshot.cn/) | [→](moonshot.md) |
+| **Moonshot AI (Kimi)** | 100  token | [kimi.com](https://platform.kimi.com/) | [→](moonshot.md) |
 | **ZhiPu ()** | GLM  Anthropic  | [bigmodel.cn](https://open.bigmodel.cn/) | [→](zhipu.md) |
 | **doubao (/)** |  | [volcengine.com](https://www.volcengine.com/product/doubao) | [→](doubao.md) |
 | **Baidu Cloud ()** |  ERNIE  | [cloud.baidu.com](https://cloud.baidu.com/) | — |

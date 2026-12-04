@@ -6,9 +6,9 @@ icon: terminal
 
 # Code CLI
 
-SuperAgent  PATH 
+BetaSuperAgent  PATH 
 
-<figure><img src="../../assets/2e66cc9312c27cf740b2eb62.webp" alt=" CLI "><figcaption><p>① ② </p></figcaption></figure>
+<figure><img src="../../assets/c31174590b7e27595be1b9e4.webp" alt=" →  Claude CodeCodexKimi  Claude Code "><figcaption><p>① ② </p></figcaption></figure>
 
 ## 
 
@@ -17,6 +17,7 @@ SuperAgent  PATH
 *  PATH 
 *  CLI 
 *  CLI 
+*  CLI
 * 
 
  Claude CodeOpenAI CodexGemini CLIOpenCodeQwen CodeKimi CodeQoder CLIGitHub Copilot CLIPi  DeepSeek Harness 
@@ -33,7 +34,7 @@ SuperAgent  PATH
 
 ### 1. 
 
- SuperAgent 
+→ SuperAgent 
 {% endstep %}
 
 {% step %}
@@ -57,7 +58,7 @@ SuperAgent  PATH
 {% step %}
 ### 5. 
 
-
+CLI 
 {% endstep %}
 {% endstepper %}
 
@@ -65,14 +66,14 @@ SuperAgent  PATH
 
  Claude Code 
 
-* 
-*  FableOpusSonnetHaiku  Subagent1M SonnetHaiku /SDK 0.3.284+ 
+*  Claude Code SuperAgent 
+* Default (recommended)OpusHaikuFable Claude 
 
-
+Claude Code 
 
 ## DeepSeek Harness
 
-<figure><img src="../../assets/ceedc835426c7413a36609ba.webp" alt=" DeepSeek Harness "><figcaption><p>①  Web UI</p></figcaption></figure>
+<figure><img src="../../assets/c774ab72048ebd0ee24cbc96.webp" alt=" DeepSeek Harness"><figcaption><p>①  Web UI</p></figcaption></figure>
 
 DeepSeek Harness  CLI  SuperAgent  Web UI
 

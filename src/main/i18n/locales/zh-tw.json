@@ -155,6 +155,7 @@
   "command_approval.recursive-permissions": "",
   "command_approval.service-mutation": "",
   "command_approval.truncation": "",
+  "common.agent_compaction_empty": "",
   "common.agent_compaction_unchanged": "",
   "common.channel_available_commands": "",
   "common.channel_command_processing_error": "⚠️ ",

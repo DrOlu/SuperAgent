@@ -80,7 +80,7 @@ VS Code  Extension Host  VS Code [](https://code.visualstudio.com/docs/configure
 |  |  |  |
 | --- | --- | --- |
 |  [DSH composition](https://github.com/DrOlu/SuperAgent/blob/4454c4d2e0c948c773b13471036ca58e34f8f21b/src/main/ai/runtime/dsh/compositionBuilder.ts) |  `workspace-write``bypassPermissions`  `danger-full-access` Bash / PowerShell sandbox |  shell  DSH  |
-| [Pi session](../../src/main/ai/runtime/pi/PiRuntimeConnection.ts) |  SDK  sessionBash spawn hook  |  Bash  Pi  |
+|  [Pi session](../../src/main/ai/runtime/piDurable/PiDurableRuntimeDriver.ts)legacy `pi`  |  SDK  sessionBash spawn hook  |  Bash  Pi  |
 |  [Pi approval](https://github.com/DrOlu/SuperAgent/blob/6f6a70d69390637de1cf9e84fd3761700f2f01ed/src/main/ai/runtime/pi/approvalExtension.ts) |  sandboxBash  |  |
 | [Claude ](../../src/main/ai/runtime/claudeCode/ClaudeCodeProcessManager.ts)[](../../src/main/ai/runtime/claudeCode/settingsBuilder.ts) |  Cherry  sandbox  |  SDK  sandbox  |
 | [Utility Process](../../src/main/core/utilityProcess/README.md) |  sandbox |  utility process  |

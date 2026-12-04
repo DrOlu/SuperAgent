@@ -77,9 +77,9 @@ files:
   - "!resources/devtools/**" # dev-only extensions are loaded from source in development
   - "!resources/neuralos/**" # shipped via extraResources only
 asarUnpack:
+  - "**/node_modules/@node-datachannel/*/**"
   - resources/**
   - "!resources/devtools/**"
-  - "!resources/neuralos/**"
   - "**/*.{metal,exp,lib}"
   - "node_modules/@cursor/sdk-*/**" # Cursor locates platform executables by package path.
   - "node_modules/@img/sharp-*/**"

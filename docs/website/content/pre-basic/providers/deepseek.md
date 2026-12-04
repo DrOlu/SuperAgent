@@ -1,12 +1,12 @@
 # DeepSeek
 
-DeepSeek  V3 / R1 
+DeepSeek  V4 
 
 ##  API Key
 
 *  [DeepSeek Platform](https://platform.deepseek.com/) 
 * `API Keys` → ` API Key` `sk-...` 
-*  ¥1 
+* API 
 
 ##  SuperAgent 
 
@@ -17,10 +17,12 @@ DeepSeek  V3 / R1
 
 ## 
 
-|  |  |
+| API  |  |
 | ------------------- | ---------------------------------- |
-| `deepseek-chat` |  |
-| `deepseek-reasoner` |  `<thinking>`  |
+| DeepSeek V4.1 Flash`deepseek-flash` |  |
+| DeepSeek V4 Pro`deepseek-v4-pro` |  |
+
+ `deepseek-chat``deepseek-reasoner`  DeepSeek  ****
 
 ## 
 
@@ -37,7 +39,7 @@ DeepSeek
 
 {% hint style="info" %}
 - DeepSeek  token 
-- `deepseek-reasoner`  [](../../superagent/preview/chat.md#dui-hua-she-zhi) ""
+-  [](../../superagent/preview/chat.md#dui-hua-she-zhi) ""
 {% endhint %}
 
 ***

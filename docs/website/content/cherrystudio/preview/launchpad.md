@@ -6,23 +6,26 @@ icon: grid
 
  SuperAgent  **+**
 
-![](../../assets/7521831e54a609b69a5fceeb.png)
+![ 12 ](../../assets/4932292dadf4977e17e0d821.webp)
 
 ## 
 
- 9 
+ 12 
 
 |  |  |
 | --------------------------------------- | ----------------------- |
-| [](chat.md) |  |
 | [](../../advanced-basic/agent.md) |  |
+| [](chat.md) |  |
+| [](../../advanced-basic/automation/scheduled-heartbeat.md) |  |
 | [](drawing.md) |  |
+|  |  MCP  |
 | [](translation.md) |  |
 | [](../../superagent/preview/app/) |  SuperAgent  |
 | [](knowledge-base.md) |  |
 | [](files.md) |  |
 | [](../../advanced-basic/developer-tools/code-cli.md) |  AI  CLI  |
 | [](notes.md) |  Markdown  |
+| [](../../advanced-basic/developer-tools/api-gateway.md) |  SuperAgent  |
 
 ## 
 

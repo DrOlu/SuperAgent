@@ -6,15 +6,12 @@
 - `files.ts` 
 - Codex  importedCodexText.ts Codex  JSON 
 -  `src/shared/ipc/schemas/conversationImport.ts`
-- Pi  `src/main/ai/runtime/pi/importedSessionHistory.ts`
-- 
--  app_state  SHA-256  Pi 
-- 
+- Pi Durable  `sessionHistory.ts`  `.jsonl` 
 - 
 - 
 
-Pi Durable  Pi Claude Codex rollout  OpenCode Codex 
-WorkBuddy  app_state  provenance.sourceOrder  Pi 
+Pi Durable  `initialization: 'ready'`Claude Codex rollout  OpenCode Codex 
+WorkBuddy  app_state  provenance.sourceOrder 
 OpenCode  Codex  SQLite  WAL  WAL  SHM  `unsupported_readonly_wal`
 
  `__tests__/` Pi 
@@ -26,10 +23,10 @@ Claude Claude ANSI  JSON
 “”OpenCode WorkBuddy  ID
  Cherry 
  AgentSessionMessageService 
- importedSessionHistory.ts  app_state conversation-import:session:<sessionId> ID  conversation-import:message:<sessionId>:<messageId> `source`  `sourceOrder`Claude Code  `isSetup: true`
+ importedSessionHistory.ts  app_state conversation-import:session:<sessionId> ID conversation-import:message:<sessionId>:<messageId> `source`  `sourceOrder`Claude Code  `isSetup: true`
  ID  profile
 
-“”Claude  2.1.2072.1.2112.1.284  filtered Pi
+“”Claude  2.1.2072.1.2112.1.284  filtered
 `codex.ts`  legacy  rolloutordinal  0  paginated rollout `session_meta.id`  openai/codex  dbaead0106de82bd129a4f6f503d173ad5109f68 0.114.0  0.154.0-alpha.6.2  0.164.0-alpha.11.1  0.x 
 
 Codex rollout  Guardian  0.164.0-alpha.11.1  session_meta.payload.source.subagent.other=guardian ID 

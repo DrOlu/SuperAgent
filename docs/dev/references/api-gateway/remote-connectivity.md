@@ -18,6 +18,51 @@ sources:
 [Agent API](../ai/remote-agent-access.md) RPCcheckpoint 
 [Unified Gateway](./README.md) HTTP  WebSocket 
 
+## Relay 2026-11-04
+
+“” 2026-09-23 
+ Electron/iOS/Android 
+
+-  `RemoteAccessService`  direct  Relay `MessageStream` Noise grants
+  LAN  direct  BonjourRelay  WSS listener
+- Main  HTTPS origin  Relay  origin  targetId
+  listener  ready  data stream  origin 
+- QR v4  Relay  RelayQR v2/v3 `connection.endpoints`  capability
+   1 relay null 
+- App  `DesktopConnectionManager`  15  Relay  direct 
+   5  direct  Relay mDNS 
+- App  origin/targetId SQLite grants
+  AppState owner
+-  `RelaySocket`  JS  RN 
+  bufferedAmount OS 
+
+ Relay Cloud 
+
+HTTPS  Cherry Cloud 
+
+
+Cherry Relay Relay Relay  / VPN 
+ Relay 
+
+Cherry Relay 
+
+## Relay  P2P 
+
+ Relay  Noise 
+`connection.hello.connectionP2PVersion` v1 
+`p2p.offer`  `p2p.exchange` SDP  ICE  STUN 
+Relay  Noise 
+
+DataChannel  Noise  `p2p.commit` 
+ Relay  P2P
+ RelayP2P  3 
+15  1 
+
+ `stun:stun.cloudflare.com:3478`
+`CHERRY_REMOTE_P2P_STUN`  STUN
+`EXPO_PUBLIC_CHERRY_REMOTE_P2P_STUN` P2P
+ P2P  WebRTC 
+
 ## 
 
 -  `RemoteAdvertisement`  Bonjour  `_cherry-remote._tcp`TXT 

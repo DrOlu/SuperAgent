@@ -2564,7 +2564,6 @@
   "library.config.dialogs.edit.page.channels": "",
   "library.config.dialogs.edit.page.context": "",
   "library.config.dialogs.edit.page.mcp": "MCP ",
-  "library.config.dialogs.edit.parameters_count": "{{count}} ",
   "library.config.dialogs.edit.permission_tab": "",
   "library.config.dialogs.edit.prompt_empty": "",
   "library.config.dialogs.edit.prompt_filled": "",

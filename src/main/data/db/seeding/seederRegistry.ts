@@ -5,6 +5,7 @@ import { BuiltinMcpServerSeeder } from './seeders/builtinMcpServerSeeder'
 import { CherryAiDefaultModelSeeder } from './seeders/cherryaiDefaultModelSeeder'
 import { SuperAgentInstructionsUpgradeSeeder } from './seeders/SuperAgentInstructionsUpgradeSeeder'
 import { SuperAgentSeeder } from './seeders/cherryAssistantSeeder'
+import { CherryDoctorRuntimeUpgradeSeeder } from './seeders/CherryDoctorRuntimeUpgradeSeeder'
 import { CherrySupportSeeder } from './seeders/cherrySupportSeeder'
 import { ConversationListSortSeeder } from './seeders/conversationListSortSeeder'
 import { DefaultAssistantSeeder } from './seeders/defaultAssistantSeeder'
@@ -44,6 +45,7 @@ export const seeders: ISeeder[] = [
   new CherryAiDefaultModelSeeder(),
   new SuperAgentSeeder(),
   new SuperAgentInstructionsUpgradeSeeder(),
+  new CherryDoctorRuntimeUpgradeSeeder(),
   new CherrySupportSeeder(),
   new DefaultAssistantSeeder(),
   new LongTextPastePreferenceUpgradeSeeder(),

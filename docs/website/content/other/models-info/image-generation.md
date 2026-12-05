@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-11-30 21:01:11 UTC / 2026-12-01 05:01:11 CST ()
+> ****: 2026-12-04 16:45:40 UTC / 2026-12-05 00:45:40 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,,;in:5:=,=,=;out:6:=">
 
@@ -109,6 +109,7 @@
 | MicrosoftAI: MAI-Image-2.6 Flash<br><code>mai-image-2-6-flash</code> | microsoft | - | - |  |  |  |
 | image-01<br><code>image-01</code> | minimax | - | - |  |  |  |
 | image-01-live<br><code>image-01-live</code> | minimax | - | - |  |  |  |
+| MiniMax-H3-Image<br><code>minimax-h3-image</code> | minimax | - | - |  |  |  |
 | chatgpt-image-latest<br><code>chatgpt-image-latest</code> | openai | - | - |  |  |  |
 | Dall E 2<br><code>dall-e-2</code> | openai | - | - |  |  |  |
 | DALL-E-3<br><code>dall-e-3</code> | openai | - | - |  |  |  |

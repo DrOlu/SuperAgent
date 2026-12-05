@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-11-30 21:01:11 UTC / 2026-12-01 05:01:11 CST ()
+> ****: 2026-12-04 16:45:40 UTC / 2026-12-05 00:45:40 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,,,,;in:5:=,=,=,=">
 
@@ -159,6 +159,7 @@
 | Muse Spark Open 816B A42B NVFP4<br><code>muse-spark-open-816b-a42b-nvfp4</code> | meta | <span title="1,048,576">1.05M</span> | - |  |  |  |
 | MiniMax-M3<br><code>minimax-m3</code> | minimax | <span title="1,048,576">1.05M</span> | <span title="524,288">512K</span> |  |  |  |
 | MiniMax-M3.1-Flash<br><code>minimax-m3-1-flash</code> | minimax | <span title="1,000,000">1M</span> | <span title="524,288">512K</span> |  |  |  |
+| MiniMax-M4<br><code>minimax-m4</code> | minimax | <span title="1,000,000">1M</span> | <span title="262,144">256K</span> |  |  |  |
 | MiniMax: MiniMax-01<br><code>minimax-01</code> | minimax | <span title="1,000,192">1M</span> | - |  |  |  |
 | Devstral Small<br><code>devstral-small</code> | mistral | <span title="256,000">256K</span> | <span title="256,000">256K</span> |  |  |  |
 | Devstral Small 2<br><code>devstral-small-2</code> | mistral | <span title="256,000">256K</span> | <span title="256,000">256K</span> |  |  |  |
@@ -323,6 +324,7 @@
 | GLM-4V-Plus<br><code>glm-4v-plus</code> | zhipu | <span title="8,192">8K</span> | - |  |  | - |
 | GLM-5.3-Flash<br><code>glm-5-3-flash</code> | zhipu | <span title="1,000,000">1M</span> | <span title="131,072">128K</span> |  |  |  |
 | GLM-5.3-FlashX<br><code>glm-5-3-flashx</code> | zhipu | <span title="1,000,000">1M</span> | <span title="131,072">128K</span> |  |  |  |
+| GLM-5.4<br><code>glm-5-4</code> | zhipu | <span title="1,048,576">1.05M</span> | <span title="131,072">128K</span> |  |  |  |
 | Z.ai: GLM Flash Latest<br><code>glm-flash-latest</code> | zhipu | <span title="1,310,720">1.31M</span> | - |  |  |  |
 
 </div>

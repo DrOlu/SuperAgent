@@ -262,6 +262,7 @@
   "local_agent.configuration_required": " API ",
   "local_agent.host_required": "{{agent}}  {{host}}  PATH ",
   "local_agent.host_required_with_env": "{{agent}}  {{host}} {{envVar}} ",
+  "local_agent.refusal": "ACP ",
   "local_agent.runtime_required": " {{runtime}} {{version}} ",
   "local_agent.scheduled_output_limit": "ACP ",
   "local_agent.scheduled_refusal": "ACP ",

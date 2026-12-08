@@ -128,9 +128,15 @@ export default defineConfig({
             contracts: [
               {
                 pattern: '^(?:DropdownMenu|ContextMenu)(?:Content|SubContent)$',
-                deny: ['rounded-*', 'shadow-*', 'border-*', 'bg-*', 'p-*', 'px-*', 'py-*'],
+                deny: ['rounded-*', 'shadow-*', 'border', 'border-*', 'ring', 'ring-*', 'bg-*', 'p-*', 'px-*', 'py-*'],
                 message:
-                  'Menu surface radius, shadow, border, background, and padding are owned by @cherrystudio/ui. Keep consumer classes limited to layout sizing (e.g. w-*, min-w-*, max-h-*).'
+                  'Menu surface radius, shadow, border, ring, background, and padding are owned by @cherrystudio/ui. Keep consumer classes limited to layout sizing (e.g. w-*, min-w-*, max-h-*).'
+              },
+              {
+                pattern: '^PopoverContent$',
+                deny: ['rounded-*', 'shadow-*', 'border', 'border-*', 'ring', 'ring-*', 'bg-*'],
+                message:
+                  'Popover surface radius, shadow, border, ring, and background are owned by @cherrystudio/ui. Keep consumer classes limited to layout/padding (e.g. w-*, max-h-*, p-*), or pass surface="bare" to render a custom surface inside.'
               },
               {
                 pattern: '^Switch$',
@@ -217,6 +223,41 @@ export default defineConfig({
         vitest: true
       },
       files: ['**/__tests__/*.test.{ts,tsx}', 'tests/**']
+    },
+    {
+      // Limit the #24205 pilot to the nine repaired tests and the three reviewed Vitest rules.
+      files: [
+        'src/main/services/file/__tests__/FileManager.ipc-v2.test.ts',
+        'src/main/data/services/__tests__/FileEntryService.test.ts',
+        'src/main/data/db/seeding/seeders/__tests__/translateLanguageSeeder.test.ts',
+        'src/shared/data/types/__tests__/uiParts.test.ts',
+        'src/shared/data/api/schemas/__tests__/knowledges.test.ts',
+        'src/renderer/utils/translate/__tests__/scrollSync.test.ts',
+        'src/renderer/windows/main/onboarding/__tests__/OnboardingPage.test.tsx',
+        'packages/file-preview/src/plugins/spreadsheet/__tests__/parser.parseWorkbook.test.ts',
+        'packages/file-preview/src/plugins/spreadsheet/__tests__/formula.evaluator.test.ts'
+      ],
+      plugins: ['vitest'],
+      rules: {
+        'vitest/expect-expect': 'off',
+        'vitest/hoisted-apis-on-top': 'off',
+        'vitest/no-conditional-tests': 'off',
+        'vitest/no-disabled-tests': 'off',
+        'vitest/no-focused-tests': 'off',
+        'vitest/no-standalone-expect': 'off',
+        'vitest/prefer-snapshot-hint': 'off',
+        'vitest/require-awaited-expect-poll': 'off',
+        'vitest/require-local-test-context-for-concurrent-snapshots': 'off',
+        'vitest/require-mock-type-parameters': 'off',
+        'vitest/require-to-throw-message': 'off',
+        'vitest/valid-describe-callback': 'off',
+        'vitest/valid-expect-in-promise': 'off',
+        'vitest/valid-title': 'off',
+        'vitest/warn-todo': 'off',
+        'vitest/valid-expect': 'error',
+        'vitest/no-conditional-expect': 'error',
+        'vitest/no-identical-title': 'error'
+      }
     },
     {
       env: {

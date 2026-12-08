@@ -16,6 +16,7 @@ sources:
   - packages/sandbox/src/cli/lab.ts
   - src/main/services/SandboxService.ts
   - src/main/services/SandboxDiagnosticsService.ts
+  - src/main/ai/runtime/piDurable/durableSandbox.ts
   - src/shared/ipc/schemas/sandbox.ts
   - src/renderer/components/sandbox/SandboxDialog.tsx
 ---
@@ -24,7 +25,7 @@ sources:
 
 **Cherry  RPCMXC **  `@cherrystudio/sandbox`  macOS Seatbelt  Windows ProcessContainerCLI Windows  deny  Seatbelt C supervisor 
 
- private `0.0.1` Cherry Electron  `SandboxService` `WindowManager`  `MXC_FFI_DIR``SandboxManager`  spec  →  `SandboxDiagnosticsService``@DependsOn(['SandboxService', 'WindowManager'])` IPC JavaScript Electron 45.2.2  Node 24 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
+ private `0.0.1` Cherry Electron  `SandboxService` `WindowManager`  `MXC_FFI_DIR``SandboxManager`  spec  →  `SandboxDiagnosticsService``@DependsOn(['SandboxService', 'WindowManager'])` IPC JavaScript Pi Durable  overlay  Agent Cherry Support `probe(spec)` / `start(spec)`  Bash  [tool-approval](../dev/references/ai/tool-approval.md#shell-sandbox)Electron 45.2.2  Node 24 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
 
  IPC  Electron  Node  30  64 KiB  renderer  owner CommonJS  32,768  Windows SDK  Koffi  `MXC_FFI_DIR`  Python  RPC  guest
 

@@ -18,7 +18,7 @@ SuperAgent “”
 |  |  |  |
 |  |  |  |
 
-<figure><img src="../../assets/e2328ba60a3ff5012831c39e.webp" alt=""><figcaption><p>TelegramQQDiscord  Slack</p></figcaption></figure>
+<figure><img src="../../assets/channels-overview-zh.webp" alt=""><figcaption><p></p></figcaption></figure>
 
 ## 
 

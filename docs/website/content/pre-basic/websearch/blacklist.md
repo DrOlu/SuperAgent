@@ -4,7 +4,7 @@ icon: ban
 
 # 
 
- ` → `  ****  [ublacklist](https://github.com/iorate/ublacklist)
+ →  →  [ublacklist](https://github.com/iorate/ublacklist)
 
 ## 
 

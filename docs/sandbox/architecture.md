@@ -15,29 +15,14 @@ sources:
   - packages/sandbox/src/diagnostics
   - packages/sandbox/src/cli/lab.ts
   - src/main/services/SandboxService.ts
-  - src/main/services/SandboxDiagnosticsService.ts
   - src/main/ai/runtime/piDurable/durableSandbox.ts
-  - src/shared/ipc/schemas/sandbox.ts
-  - src/renderer/components/sandbox/SandboxDialog.tsx
 ---
 
 # Sandbox 
 
 **Cherry  RPCMXC **  `@cherrystudio/sandbox`  macOS Seatbelt  Windows ProcessContainerCLI Windows  deny  Seatbelt C supervisor 
 
- private `0.0.1` Cherry Electron  `SandboxService` `WindowManager`  `MXC_FFI_DIR``SandboxManager`  spec  →  `SandboxDiagnosticsService``@DependsOn(['SandboxService', 'WindowManager'])` IPC JavaScript Pi Durable  overlay  Agent Cherry Support `probe(spec)` / `start(spec)`  Bash  [tool-approval](../dev/references/ai/tool-approval.md#shell-sandbox)Electron 45.2.2  Node 24 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
-
- IPC  Electron  Node  30  64 KiB  renderer  owner CommonJS  32,768  Windows SDK  Koffi  `MXC_FFI_DIR`  Python  RPC  guest
-
- RPCRPC  URL  URL “”
-
-“” `sandbox.run`  `EACCES` / `EPERM`  `inconclusive`
-
- `sandbox.request`  RPC  HTTP(S) URL  64  URL renderer owner RPC  `compute(value) → host.double(value) → +1` HTTP/HTTPS  GET TLS  4 KiB 
-
- `sandbox.diagnose` RPC  A  B 30  SandboxService 
-
- HTTP  host/port CONNECT / OS macOS Windows  HTTP/CONNECT HTTPS 
+ private `0.0.1` Cherry Electron  `SandboxService` `WindowManager`  `MXC_FFI_DIR``SandboxManager`  spec Pi Durable  overlay  Agent Cherry Support `probe(spec)` / `start(spec)`  Bash  [tool-approval](../dev/references/ai/tool-approval.md#shell-sandbox)SDK  Koffi  `MXC_FFI_DIR` Electron 45.2.2  Node 24 Windows [design](./design.md)[api](./api.md)[ README](../../packages/sandbox/README.md)
 
 ## 1. 
 
@@ -64,7 +49,7 @@ flowchart TB
     Guest -->|macOS proxy | Proxy
 ```
 
-`@microsoft/mxc-sdk@1.1.0` Cherry  MXC CLI OS 
+`@microsoft/mxc-sdk@1.2.0` Cherry  MXC CLI OS 
 
 RPC  `vscode-jsonrpc@9.0.3` MXC  RPC  lease Node  MXC SDK API 
 
@@ -106,9 +91,9 @@ RPC  `vscode-jsonrpc@9.0.3` MXC  RPC  lease Node  MXC SDK API
 
 MXC `effectivePolicy.runtimeAccess` `limitations` Unix socket2026-10-12 
 
-Windows  SDK  AppContainer/DACL ACLNode/Python  Win32k `ui.disable: false`UI 23H2  Job Windows SDK 1.0.0  deny  denyRead/denyWrite  POLICY_UNSUPPORTED
+Windows  MXC 1.2.0  BaseContainerPSEC ACL Tier 3 AppContainer/DACL  `setup:windows` / `wxc-host-prep`  `base-container`  `unavailable`Node/Python  Win32k `ui.disable: false`UI 23H2  Job Windows SDK 1.0.0  deny  `denyRead`/`denyWrite`  `POLICY_UNSUPPORTED` Windows CI  BaseContainer 
 
-Tier 3 AppContainer/DACL  setup:windows  CI Null probe  setup-required GitHub  windows-11-arm Windows 11 24H2+ BaseContainer  public probe Windows Server  CI gate Tier 323H2 x64  ARM64 
+ GitHub  `windows-11-arm` Windows 11 24H2+ BaseContainer  public probe Windows Server  CI gate Tier 323H2 x64  ARM64 
 
 ## 4.  RPC
 
@@ -171,7 +156,7 @@ Node  `/rpc` Python  SDKPython  RPC
 | Linux | MXC Bubblewrapdeny CLI  stdio RPC  Bubblewrap 0.5.0+  user namespace Ubuntu CI  macOS  |
 | /unrestricted  Windows proxy |  |
 | macOS  | HTTP/CONNECT  TLS  |
-| Electron  | Electron 44.9.3 / Node 24.22.0Windows  ASAR  |
+| Electron  | Electron 44.9.3 / Node 24.22.0 `SandboxService` Windows  ASAR  |
 | Durable API |  |
 
 [ README](../../packages/sandbox/README.md#tests)[](./backend-options.md)

@@ -20,7 +20,7 @@ sources:
 
  main  API  `sandbox: false` 
 
- [MXC demo](../../packages/sandbox/README.md) `@microsoft/mxc-sdk@1.1.0` APICLI  `SandboxManager → MxcBackend`2026-10-12 “ RPC ” Unix socket  `mxc-command-v1`Linux  Bubblewrap deny `channel=none` `channel=stdio`  `vscode-jsonrpc`  request/handle `tree: unverified` /SDK  APIschema/
+ [MXC demo](../../packages/sandbox/README.md) `@microsoft/mxc-sdk@1.2.0` APICLI  `SandboxManager → MxcBackend`2026-10-12 “ RPC ” Unix socket  `mxc-command-v1`Linux  Bubblewrap deny `channel=none` `channel=stdio`  `vscode-jsonrpc`  request/handle `tree: unverified` /SDK  APIschema/
 
 2026-09-25 [](./backend-options.md#23-sandbox-runtime-) RPC  Node/Python 
 

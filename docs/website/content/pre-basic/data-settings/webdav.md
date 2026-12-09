@@ -30,11 +30,9 @@ SuperAgent  WebDAV  WebDAV
 
 <figure><img src="../../assets/53bf30c1765a635f1be348ca.webp" alt=""><figcaption></figcaption></figure>
 
-6.  SuperAgent→ WebDAV 
+6.  SuperAgent→→WebDAV
 
-<figure><img src="../../assets/fda9297035335d99a695c2c7.webp" alt=""><figcaption></figcaption></figure>
-
-7.  WebDAV WebDAV 
+7. 
 
 {% hint style="success" %}
 WebDAV 

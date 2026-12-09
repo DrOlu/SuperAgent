@@ -13,7 +13,7 @@ sources:
 
  [proposal](./proposal.md) [](./design.md)**2026-10-12 demo  MXC RPC**  macOS  Unix socket [MXC demo](../../packages/sandbox/README.md) demo 
 
- MXC CLI  Node SDK IP loopback deny Node/Python  `@microsoft/mxc-sdk@1.1.0` `SandboxManager`  MXC  RPC  `vscode-jsonrpc`  Content-Length `tree: unverified` SDK 
+ MXC CLI  Node SDK IP loopback deny Node/Python  `@microsoft/mxc-sdk@1.2.0` `SandboxManager`  MXC  RPC  `vscode-jsonrpc`  Content-Length `tree: unverified` SDK 
 
 2026-09-29  macOS ACL macOS 27  Endpoint Security  2.4  macOS 26.5
 

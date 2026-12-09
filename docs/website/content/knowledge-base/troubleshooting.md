@@ -107,7 +107,7 @@ SuperAgent  PDFDOCXDOCPPTXXLSXXLSODTODPODSRTFMarkdownTXTCSVHTML  EPUB
 
 <summary> PDF </summary>
 
- OCR→ OCR
+ OCR→→OCR
 
 </details>
 

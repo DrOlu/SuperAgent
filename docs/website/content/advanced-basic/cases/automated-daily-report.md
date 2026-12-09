@@ -14,7 +14,7 @@ icon: newspaper
 * 
 * 
 
-<figure><img src="../../assets/e2328ba60a3ff5012831c39e.webp" alt=""><figcaption><p></p></figcaption></figure>
+<figure><img src="../../assets/channels-overview-zh.webp" alt=""><figcaption><p></p></figcaption></figure>
 
 <figure><img src="../../assets/401d6b23759ab97ded47c2b5.webp" alt=""><figcaption><p></p></figcaption></figure>
 

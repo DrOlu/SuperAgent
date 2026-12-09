@@ -20,7 +20,7 @@ SuperAgent
 
 >  ****  ****[WebDAV](../data-settings/webdav.md) / [S3](../data-settings/s3-compatible.md) 
 
-* ****→→→
+* ****→→
 
 ***
 

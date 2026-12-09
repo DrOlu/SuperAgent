@@ -35,7 +35,7 @@ icon: file-lines
 {% step %}
 ### 2. 
 
-→ OCR API Key 
+→→OCR →→OCR API Key 
 
 <figure><img src="../assets/10358b4ef25b2f7a69345187.webp" alt=" OCR "><figcaption><p></p></figcaption></figure>
 {% endstep %}

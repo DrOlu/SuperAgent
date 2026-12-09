@@ -23,15 +23,15 @@ icon: globe
 
 ## 
 
- ` → ` **** ****
+  →  →  **** ****
 
-* **** 🌐  ` → ` —— Exa MCP
+* **** 🌐   →  →  —— Exa MCP
 * **** **** 🌐
 
 {% hint style="info" %}
 **🌐**
 
-**Agent **Claude Codepipi durable**** ` → `  URL 
+**Agent **Claude Codepipi durable****  →  →   URL 
 
  Agent pipi durable API  Claude Code Web  Claude Code  WebSearch / WebFetch 
 {% endhint %}
@@ -51,14 +51,12 @@ icon: globe
 
 ## 
 
- ` → `****
+ →  → 
 
 |  |  |
 | ------------- | --------------------- |
 | **** |  |
-| **URL ** |  |
-
-<figure><img src="../../assets/b0b650f218b86a6246142ca0.webp" alt=""><figcaption><p> / URL  </p></figcaption></figure>
+| **** |  |
 
 ### 
 
@@ -79,13 +77,15 @@ icon: globe
 
 >  **Exa MCP** API  API **SearXNG** **Fetch** 
 
+<a id=""></a>
+
 ### 
+
+
 
 * **** 5 100 Token
 * **** Token 2000 
 * **** [](blacklist.md)
-
-<figure><img src="../../assets/14c85ca07098fe220ca858cb.webp" alt=""><figcaption><p> / </p></figcaption></figure>
 
 ## 
 

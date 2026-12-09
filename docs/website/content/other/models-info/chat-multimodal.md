@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-12-04 16:45:40 UTC / 2026-12-05 00:45:40 CST ()
+> ****: 2026-12-07 21:36:12 UTC / 2026-12-08 05:36:12 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,,,,;in:5:=,=,=,=">
 
@@ -279,6 +279,7 @@
 | Sakana Namazu<br><code>namazu</code> | sakana | <span title="262,144">256K</span> | <span title="65,536">64K</span> |  |  |  |
 | Step 3.5 Flash 2603<br><code>step-3-5-flash</code> | stepfun | <span title="262,144">256K</span> | <span title="262,114">262.11K</span> |  |  |  |
 | Step 3.7 Flash<br><code>step-3-7-flash</code> | stepfun | <span title="262,144">256K</span> | <span title="256,000">256K</span> |  |  |  |
+| Step 5<br><code>step-5</code> | stepfun | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> |  |  |  |
 | Step 5 Preview<br><code>step-5-preview</code> | stepfun | <span title="1,048,576">1.05M</span> | <span title="1,048,576">1.05M</span> |  |  |  |
 | Kat Coder Air V2.5<br><code>kat-coder-air-v2-5</code> | streamlake | <span title="256,000">256K</span> | <span title="80,000">80K</span> |  |  |  |
 | Kat Coder Pro V2.5<br><code>kat-coder-pro-v2-5</code> | streamlake | <span title="262,144">256K</span> | <span title="80,000">80K</span> |  |  |  |

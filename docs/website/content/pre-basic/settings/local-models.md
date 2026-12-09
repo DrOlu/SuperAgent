@@ -8,9 +8,9 @@ icon: microchip
 
  ` → ` 
 
-<figure><img src="../../assets/3ef4a2e692da5a39fccf7406.webp" alt=""><figcaption><p>① —— +  OCR </p></figcaption></figure>
+<figure><img src="../../assets/local-models-settings-zh.webp" alt=""><figcaption><p></p></figcaption></figure>
 
-
+ OCR 
 
 |  |  |  |  |
 | ------------- | -------------------- | -------- | --------------------------------------------------------------- |
@@ -19,7 +19,7 @@ icon: microchip
 
 ### 
 
-*  **** **** ****
+*  **** ****
 *  **** 
 *  / ****
 

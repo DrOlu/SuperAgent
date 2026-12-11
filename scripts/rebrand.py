@@ -1412,6 +1412,20 @@ def apply_neuralos_integration():
             '  "settings.mcp.neuralos.get_api_key": "Obtain API Key",',
         )],
     )
+    # zh-CN must carry the same keys: the i18n key type is derived from the
+    # en-US catalog, so a zh-CN missing these fails the renderer typecheck
+    # (AgentComposer locale-catalog test assigns zhCn to the typed catalog).
+    # Values are English on purpose — handle_chinese_locales() substitutes
+    # English across this catalog, so zh-cn.json is all-English by policy.
+    patch_file(
+        "src/renderer/i18n/locales/zh-cn.json",
+        # sorted slot: settings.mcp.name < neuralos.get_api_key < newServer
+        [(
+            '"settings.mcp.name": "Name",',
+            '"settings.mcp.name": "Name",\n'
+            '  "settings.mcp.neuralos.get_api_key": "Obtain API Key",',
+        )],
+    )
 
     # 7. electron-builder: bundle the neuralOS engine + weights
     #    (downloaded into resources/neuralos/ by the release workflows; the
@@ -1452,6 +1466,19 @@ def apply_neuralos_integration():
         "src/renderer/i18n/locales/en-us.json",
         # insert at the SORTED slot (memory < neuralos < no) — i18n:check
         # rejects unsorted keys and the first cut anchored before "browser".
+        [(
+            '"settings.mcp.builtinServersDescriptions.no":',
+            '"settings.mcp.builtinServersDescriptions.neuralos": "neuralOS instances — on-device data '
+            'agents over verified probe menus. Ask plain-English questions about a data source; the '
+            'local engine picks the probe and the instance bridge executes it. Configure the instances '
+            'directory via NEURALOS_INSTANCES_DIR.",\n'
+            '  "settings.mcp.builtinServersDescriptions.no":',
+        )],
+    )
+    patch_file(
+        "src/renderer/i18n/locales/zh-cn.json",
+        # same sorted slot (memory < neuralos < no); keeps zh-CN key-complete
+        # against the en-US-derived i18n type. English value — see note above.
         [(
             '"settings.mcp.builtinServersDescriptions.no":',
             '"settings.mcp.builtinServersDescriptions.neuralos": "neuralOS instances — on-device data '

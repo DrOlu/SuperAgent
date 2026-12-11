@@ -84,6 +84,7 @@
   "apiGateway.docs.tags.gemini": " Gemini  API  `/v1beta` ",
   "apiGateway.docs.tags.openai": " OpenAI  OpenAI SDK  base URL ",
   "api_gateway.errors.internal_bind_permission_denied": " {{address}} TCP  {{port}} EACCES",
+  "api_gateway.errors.public_bind_address_in_use": "{{address}}  TCP  {{port}} EADDRINUSE → ",
   "api_gateway.errors.public_bind_permission_denied": " {{address}}TCP  {{port}} EACCES → ",
   "appMenu.about": "",
   "appMenu.close": "",

@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-12-07 21:36:12 UTC / 2026-12-08 05:36:12 CST ()
+> ****: 2026-12-09 23:15:48 UTC / 2026-12-10 07:15:48 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,,;in:5:=,=,=;out:6:=">
 
@@ -88,6 +88,7 @@
 | Nano Banana 2<br><code>gemini-3-1-flash-image</code> | google | <span title="131,072">128K</span> | <span title="65,536">64K</span> |  |  |  |
 | Nano Banana 2 Lite<br><code>gemini-3-1-flash-lite-image</code> | google | <span title="65,536">64K</span> | <span title="65,536">64K</span> |  |  |  |
 | Nano Banana 2.1<br><code>gemini-nano-banana-2-1</code> | google | <span title="131,072">128K</span> | <span title="32,768">32K</span> |  |  |  |
+| Nano Banana 3<br><code>gemini-nano-banana-3</code> | google | <span title="131,072">128K</span> | <span title="65,536">64K</span> |  |  |  |
 | Nano Banana Preview (Gemini 2.5 Flash Image Preview)<br><code>gemini-2-5-flash-image-preview</code> | google | - | - |  |  |  |
 | Nano Banana Pro<br><code>nano-banana-pro-preview</code> | google | <span title="131,072">128K</span> | <span title="32,768">32K</span> |  |  |  |
 | Nano Banana Pro (Gemini 3 Pro Image)<br><code>gemini-3-pro-image</code> | google | <span title="131,072">128K</span> | <span title="32,768">32K</span> |  |  |  |

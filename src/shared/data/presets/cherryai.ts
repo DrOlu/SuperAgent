@@ -13,6 +13,13 @@ export const CHERRYAI_DEFAULT_MODEL_GROUP = 'Jev Router' as const
 export const CHERRY_CLOUD_MODEL_GROUP = 'Cherry Cloud' as const
 export const CHERRYAI_API_BASE_URL = 'https://api.superagent.ng' as const
 export const CHERRYAI_DEFAULT_UNIQUE_MODEL_ID = createUniqueModelId(CHERRYAI_PROVIDER_ID, CHERRYAI_DEFAULT_MODEL_ID)
+/**
+ * Conservative advertised maximum context window for the gateway's own
+ * Jev Router model, used for compaction and overflow-recovery decisions.
+ * Mirrors upstream's default-window semantics for the managed provider
+ * (rows seeded without a window disable those features).
+ */
+export const CHERRYAI_DEFAULT_MODEL_CONTEXT_WINDOW = 262_144
 
 export type CherryCloudAudience = 'agent' | 'all'
 /** Where Cherry Cloud models may be used per edition: 'agent' = Agent pickers/runtimes only, 'all' = any module. */

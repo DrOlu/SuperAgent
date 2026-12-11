@@ -97,6 +97,11 @@ jobs:
           mkdir -p /tmp/keep/providers
           [ -f src/shared/data/presets/cherryai.ts ] && cp src/shared/data/presets/cherryai.ts /tmp/keep/providers/
           [ -f src/main/data/db/seeding/seeders/cherryaiDefaultModelSeeder.ts ] && cp src/main/data/db/seeding/seeders/cherryaiDefaultModelSeeder.ts /tmp/keep/providers/
+          # Fork-owned seeder test: asserts SuperAgent's repoint-dead-reference
+          # semantics, which upstream's copy of the suite does not share.
+          mkdir -p /tmp/keep/seeders
+          [ -f src/main/data/db/seeding/seeders/__tests__/cherryaiDefaultModelSeeder.test.ts ] && \
+            cp src/main/data/db/seeding/seeders/__tests__/cherryaiDefaultModelSeeder.test.ts /tmp/keep/seeders/
           [ -f src/renderer/utils/providerSettings.ts ] && cp src/renderer/utils/providerSettings.ts /tmp/keep/providers/
           # SuperAgent UI theme (re-applied by the overlay script after the wipe)
           mkdir -p /tmp/keep/ui/gellix-fonts /tmp/keep/ui/styles /tmp/keep/ui/brand-contract /tmp/keep/ui/brand-gradient /tmp/keep/ui/brand-sweep
@@ -183,6 +188,10 @@ jobs:
           mkdir -p src/shared/data/presets src/main/data/db/seeding/seeders
           [ -f /tmp/keep/providers/cherryai.ts ] && cp /tmp/keep/providers/cherryai.ts src/shared/data/presets/cherryai.ts
           [ -f /tmp/keep/providers/cherryaiDefaultModelSeeder.ts ] && cp /tmp/keep/providers/cherryaiDefaultModelSeeder.ts src/main/data/db/seeding/seeders/cherryaiDefaultModelSeeder.ts
+          if [ -f /tmp/keep/seeders/cherryaiDefaultModelSeeder.test.ts ]; then
+            mkdir -p src/main/data/db/seeding/seeders/__tests__
+            cp /tmp/keep/seeders/cherryaiDefaultModelSeeder.test.ts src/main/data/db/seeding/seeders/__tests__/
+          fi
           [ -f /tmp/keep/providers/providerSettings.ts ] && cp /tmp/keep/providers/providerSettings.ts src/renderer/utils/providerSettings.ts
           mkdir -p src/renderer/i18n/__tests__
           [ -f /tmp/keep/ui/brand-sweep/brandSweep.test.ts ] && cp /tmp/keep/ui/brand-sweep/brandSweep.test.ts src/renderer/i18n/__tests__/

@@ -1,5 +1,4 @@
 import { and, eq, inArray } from 'drizzle-orm'
-
 import { app } from 'electron'
 
 import { ENDPOINT_TYPE } from '@cherrystudio/provider-registry'
@@ -8,13 +7,14 @@ import { preferenceTable } from '@data/db/schemas/preference'
 import type { InsertUserModelRow } from '@data/db/schemas/userModel'
 import { userModelTable } from '@data/db/schemas/userModel'
 import type { InsertUserProviderRow } from '@data/db/schemas/userProvider'
-import { providerService } from '@data/services/ProviderService'
 import { userProviderTable } from '@data/db/schemas/userProvider'
+import { providerService } from '@data/services/ProviderService'
 import { insertManyWithOrderKey } from '@data/services/utils/orderKey'
 import { loggerService } from '@logger'
 import {
   CHERRY_CLOUD_PROVIDER_ID,
   CHERRYAI_API_BASE_URL,
+  CHERRYAI_DEFAULT_MODEL_CONTEXT_WINDOW,
   CHERRYAI_DEFAULT_MODEL_GROUP,
   CHERRYAI_DEFAULT_MODEL_ID,
   CHERRYAI_DEFAULT_MODEL_NAME,
@@ -23,9 +23,9 @@ import {
   CHERRYAI_PROVIDER_NAME
 } from '@shared/data/presets/cherryai'
 import { getDefaultAssistantNameForLocale } from '@shared/data/presets/defaultAssistant'
-import { isSystemProviderId, SystemProviderIds } from '@shared/utils/systemProviderId'
 import { createUniqueModelId } from '@shared/data/types/model'
 import type { ModelCapability } from '@shared/data/types/model'
+import { isSystemProviderId, SystemProviderIds } from '@shared/utils/systemProviderId'
 
 import type { DbType, ISeeder } from '../../types'
 import { hashObject } from '../hashObject'
@@ -111,7 +111,7 @@ function createCherryAiDefaultModelRow(): CherryAiDefaultModelRow {
     inputModalities: null,
     outputModalities: null,
     endpointTypes: null,
-    contextWindow: null,
+    contextWindow: CHERRYAI_DEFAULT_MODEL_CONTEXT_WINDOW,
     maxInputTokens: null,
     maxOutputTokens: null,
     supportsStreaming: true,
@@ -138,13 +138,22 @@ export function ensureCherryAiDefaultProviderAndModelTx(tx: TxLike): void {
   }
 
   const [existing] = tx
-    .select({ id: userModelTable.id })
+    .select({ id: userModelTable.id, contextWindow: userModelTable.contextWindow })
     .from(userModelTable)
     .where(eq(userModelTable.id, CHERRYAI_DEFAULT_UNIQUE_MODEL_ID))
     .limit(1)
     .all()
 
-  if (existing) return
+  if (existing) {
+    // Rows seeded before the window was known disable compaction and overflow recovery for this model.
+    if (existing.contextWindow == null) {
+      tx.update(userModelTable)
+        .set({ contextWindow: CHERRYAI_DEFAULT_MODEL_CONTEXT_WINDOW })
+        .where(eq(userModelTable.id, CHERRYAI_DEFAULT_UNIQUE_MODEL_ID))
+        .run()
+    }
+    return
+  }
 
   logger.warn('Self-healed missing CherryAI default model', { modelId: CHERRYAI_DEFAULT_UNIQUE_MODEL_ID })
   insertManyWithOrderKey(tx, userModelTable, [createCherryAiDefaultModelRow()], {
@@ -207,13 +216,7 @@ function repairLegacyDefaultModelTx(tx: TxLike): void {
     .where(
       and(
         inArray(userProviderTable.providerId, [CHERRYAI_PROVIDER_ID, SystemProviderIds.cherryin]),
-        inArray(userProviderTable.name, [
-          'CherryAI',
-          'CherryIN',
-          'CherryIN Models',
-          'Cherry',
-          'Cherry Cloud'
-        ])
+        inArray(userProviderTable.name, ['CherryAI', 'CherryIN', 'CherryIN Models', 'Cherry', 'Cherry Cloud'])
       )
     )
     .run()
@@ -227,9 +230,7 @@ function repairLegacyDefaultModelTx(tx: TxLike): void {
     const legacyUnique = createUniqueModelId(CHERRYAI_PROVIDER_ID, legacyModelId)
     const deleted = tx
       .delete(userModelTable)
-      .where(
-        and(eq(userModelTable.providerId, CHERRYAI_PROVIDER_ID), eq(userModelTable.modelId, legacyModelId))
-      )
+      .where(and(eq(userModelTable.providerId, CHERRYAI_PROVIDER_ID), eq(userModelTable.modelId, legacyModelId)))
       .run()
     if (deleted.changes > 0) {
       logger.warn('Removed legacy CherryAI default model (dead on the gateway)', {
@@ -262,10 +263,7 @@ function disableNonExposedProvidersTx(tx: TxLike): void {
     }
     if (!isSystemProviderId(row.providerId)) continue
     if (EXPOSED_SYSTEM_PROVIDER_IDS.has(row.providerId)) continue
-    tx.update(userProviderTable)
-      .set({ isEnabled: false })
-      .where(eq(userProviderTable.providerId, row.providerId))
-      .run()
+    tx.update(userProviderTable).set({ isEnabled: false }).where(eq(userProviderTable.providerId, row.providerId)).run()
   }
 }
 
@@ -330,7 +328,7 @@ function repointDeadDefaultModelPreferencesTx(tx: TxLike): void {
     const [row] = tx
       .select({ id: userModelTable.id })
       .from(userModelTable)
-      .where(eq(userModelTable.id, value as string))
+      .where(eq(userModelTable.id, value))
       .limit(1)
       .all()
     if (row) continue

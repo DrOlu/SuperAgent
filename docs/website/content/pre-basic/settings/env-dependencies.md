@@ -26,7 +26,6 @@ icon: terminal
 | **Bun** | MCP  JavaScript  |
 | **fd** | `find`  |
 | **ripgrep (rg)** | `grep`  |
-| **RTK** |  LLM token  CLI  |
 | **Lark CLI** |  CLI /  /  /  200+  |
 
  `gh`GitHub CLI`ntn`Notion CLI`pi`  CLI  Claude Code / Codex  [](../../advanced-basic/developer-tools/code-cli.md) 

@@ -5293,7 +5293,6 @@
   "settings.dependencies.tools.opencode": " AI  75+  GitHub Actions ",
   "settings.dependencies.tools.pi": "AI  CLI LLM APITUI/Web UI  Slack ",
   "settings.dependencies.tools.rg": "ripgrepgrep ",
-  "settings.dependencies.tools.rtk": "CLI  LLM Token ",
   "settings.dependencies.tools.uv": " MCP  Python ",
   "settings.dependencies.uninstall": "",
   "settings.dependencies.uninstallConfirmMessage": "{{name}}SuperAgent ",

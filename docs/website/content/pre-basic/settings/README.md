@@ -46,7 +46,7 @@ SuperAgent  ****  ** /  /  /  / **
 |  | [](key-shortcut.md) |  |
 |  | [](../../superagent/preview/quick-assistant.md) |  |
 |  | [](../../superagent/preview/selection-assistant.md) |  /  /  |
-|  | — | |
+|  | [](device-connections.md) | Cherry Relay / VPN  Relay  |
 |  | — | |
 
 ### 

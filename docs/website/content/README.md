@@ -66,7 +66,7 @@ SuperAgent
 
 ## 
 
-[](contact-us/questions.md) · [](about/privacypolicy.md) · [](contact-us/questions/license.md)
+[](contact-us/questions.md)
 
 ***
 

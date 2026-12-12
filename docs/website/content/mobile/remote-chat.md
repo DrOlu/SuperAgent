@@ -10,7 +10,7 @@ icon: monitor-smartphone
 
 ## 
 
-1. 
+1.  ****  Cherry Relay Relay  VPN[](../pre-basic/settings/device-connections.md)
 2.  **** 
 3.  ** → **
 4. 

@@ -134,6 +134,7 @@
       * [](pre-basic/settings/notification.md)
       * [](pre-basic/settings/usage.md)
       * [](pre-basic/settings/key-shortcut.md)
+      * [](pre-basic/settings/device-connections.md)
     * ****
       * [](pre-basic/settings/general.md)
       * [](pre-basic/settings/env-dependencies.md)
@@ -180,8 +181,6 @@
   * [](contribution/docs.md)
 * ****
   * [](contact-us/questions.md)
-  * [](about/privacypolicy.md)
-  * [](contact-us/questions/license.md)
 
 ## 
 

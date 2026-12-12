@@ -3,14 +3,15 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+import { resolveMigrationsPath } from '@test-helpers/db/internal/migrationsPath'
 import Database from 'better-sqlite3'
 import { drizzle } from 'drizzle-orm/better-sqlite3'
 // The production migrator path (applyMigrations) is what the heal protects;
 // running the real migrator proves the integration, not just the unit.
+// oxlint-disable-next-line no-restricted-imports
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { resolveMigrationsPath } from '@test-helpers/db/internal/migrationsPath'
 import { applyMigrations } from '@data/db/applyMigrations'
 import { healMigrationRebase } from '@data/db/healMigrationRebase'
 import type { DbType } from '@data/db/types'
@@ -75,9 +76,7 @@ describe('healMigrationRebase', () => {
   }
 
   const tableExists = (name: string): boolean =>
-    Boolean(
-      sqlite.prepare(`SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = ?`).get(name)
-    )
+    Boolean(sqlite.prepare(`SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = ?`).get(name))
 
   const journalRows = (): { id: number; hash: string; created_at: number }[] =>
     sqlite.prepare('SELECT id, hash, created_at FROM __drizzle_migrations ORDER BY id ASC').all() as {
@@ -198,14 +197,11 @@ describe('healMigrationRebase', () => {
 
       healMigrationRebase(db, folder)
 
-      const cols = (sqlite.prepare('PRAGMA table_info(alpha)').all() as { name: string }[]).map(
-        (column) => column.name
-      )
+      const cols = (sqlite.prepare('PRAGMA table_info(alpha)').all() as { name: string }[]).map((column) => column.name)
       expect(cols).toContain('note')
       expect(cols).toContain('flag')
       expect(journalRows()[0].hash).toBe(hashOf('0000_init'))
     })
-
 
     it('aborts on a missing object while unapplied migrations remain', () => {
       // rows < entries: the new delta must work against the current schema;
@@ -244,7 +240,6 @@ describe('healMigrationRebase', () => {
     })
   })
 
-
   it('heals a re-dated real production migration against the full shipped chain', () => {
     // Issue-#11 shape on the REAL chain: apply all 44 migrations as a fresh
     // install, then simulate the upstream rebase — re-date 0042 and append an
@@ -273,7 +268,9 @@ describe('healMigrationRebase', () => {
 
     expect(tableExists('heal_probe')).toBe(true)
     const row = journalRows()[at]
-    const expectedHash = createHash('sha256').update(readFileSync(join(staged, `${tag}.sql`)).toString()).digest('hex')
+    const expectedHash = createHash('sha256')
+      .update(readFileSync(join(staged, `${tag}.sql`)).toString())
+      .digest('hex')
     expect(row.hash).toBe(expectedHash)
     expect(Number(row.created_at)).toBe(journal.entries[at].when)
     expect(() => migrate(db, { migrationsFolder: staged })).not.toThrow()
@@ -292,5 +289,4 @@ describe('healMigrationRebase', () => {
 
     expect(journalRows()).toEqual(before)
   })
-
 })

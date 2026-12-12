@@ -144,6 +144,9 @@ jobs:
           if [ -f src/main/data/db/__tests__/healMigrationRebase.test.ts ]; then
             cp src/main/data/db/__tests__/healMigrationRebase.test.ts /tmp/keep/db-heal/
           fi
+          if [ -f src/main/data/db/__tests__/workerImportGraph.test.ts ]; then
+            cp src/main/data/db/__tests__/workerImportGraph.test.ts /tmp/keep/db-heal/
+          fi
           # The shared refusal-gate conformance fixture (ReactorPro #107) lives
           # under resources/neuralos, which the wipe removes — carry it across.
           mkdir -p /tmp/keep/neuralos-conformance
@@ -221,6 +224,10 @@ jobs:
           if [ -f /tmp/keep/db-heal/healMigrationRebase.test.ts ]; then
             mkdir -p src/main/data/db/__tests__
             cp /tmp/keep/db-heal/healMigrationRebase.test.ts src/main/data/db/__tests__/
+          fi
+          if [ -f /tmp/keep/db-heal/workerImportGraph.test.ts ]; then
+            mkdir -p src/main/data/db/__tests__
+            cp /tmp/keep/db-heal/workerImportGraph.test.ts src/main/data/db/__tests__/
           fi
           mkdir -p resources/neuralos/conformance
           if [ -d /tmp/keep/neuralos-conformance ] && [ "$(ls -A /tmp/keep/neuralos-conformance 2>/dev/null)" ]; then

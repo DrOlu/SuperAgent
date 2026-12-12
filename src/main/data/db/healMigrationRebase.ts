@@ -4,11 +4,11 @@ import { join } from 'node:path'
 
 import { sql } from 'drizzle-orm'
 
-import { loggerService } from '@logger'
-
 import type { DbType } from './types'
 
-const logger = loggerService.withContext('applyMigrations')
+// No logger here on purpose: this module runs inside the databaseUpgradeWorker
+// utility process, which cannot require('electron'), and @logger leads there.
+// Same constraint as repairLegacyAgentSessionTrees — keep the graph electron-free.
 
 interface JournalEntry {
   idx: number
@@ -71,8 +71,8 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
   let entries: JournalEntry[]
   try {
     entries = (JSON.parse(readFileSync(journalPath, 'utf8')) as { entries?: JournalEntry[] }).entries ?? []
-  } catch (error) {
-    logger.warn('Cannot read the migration journal; skipping rebase heal', { error })
+  } catch {
+    // Unreadable journal: let drizzle's migrator report it on its own terms.
     return
   }
   if (entries.length === 0) return
@@ -83,10 +83,6 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
   if (rows.length === 0) return
   if (rows.length > entries.length) {
     // Cannot align row → entry; leave the migrator's own error surface intact.
-    logger.warn('More applied migrations than journal entries; skipping rebase heal', {
-      applied: rows.length,
-      journal: entries.length
-    })
     return
   }
 
@@ -102,17 +98,10 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
   }
   if (firstRebased === -1) return
 
-  logger.warn('Shipped migration(s) edited after release — self-healing the rebase', {
-    firstRebased: entries[firstRebased].tag,
-    applied: rows.length,
-    journal: entries.length
-  })
-
   const fullyApplied = rows.length === entries.length
   for (let i = firstRebased; i < rows.length; i += 1) {
     const file = files[i]
     if (!file) return
-    let skipped = 0
     db.transaction((tx) => {
       for (const statement of file.statements) {
         if (!statement.trim()) continue
@@ -120,26 +109,14 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
           tx.run(sql.raw(statement))
         } catch (error) {
           const message = errorChainText(error)
-          if (ALREADY_APPLIED.some((pattern) => pattern.test(message))) {
-            skipped += 1
-            continue
-          }
-          if (fullyApplied && OBJECT_REMOVED.some((pattern) => pattern.test(message))) {
-            skipped += 1
-            continue
-          }
+          if (ALREADY_APPLIED.some((pattern) => pattern.test(message))) continue
+          if (fullyApplied && OBJECT_REMOVED.some((pattern) => pattern.test(message))) continue
           throw new Error(`Rebase heal failed in ${entries[i].tag}: ${message}`, { cause: error })
         }
       }
       tx.run(
         sql`UPDATE __drizzle_migrations SET hash = ${file.hash}, created_at = ${entries[i].when} WHERE rowid = ${rows[i].rowId}`
       )
-    })
-    logger.info('Rebased migration healed', {
-      tag: entries[i].tag,
-      statementsSkipped: skipped,
-      previousWhen: Number(rows[i].created_at),
-      newWhen: entries[i].when
     })
   }
 }

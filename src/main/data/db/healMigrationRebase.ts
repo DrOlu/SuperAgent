@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -6,9 +5,8 @@ import { sql } from 'drizzle-orm'
 
 import type { DbType } from './types'
 
-// No logger here on purpose: this module runs inside the databaseUpgradeWorker
-// utility process, which cannot require('electron'), and @logger leads there.
-// Same constraint as repairLegacyAgentSessionTrees — keep the graph electron-free.
+// No logger here on purpose: this module runs in the databaseUpgradeWorker utility
+// process, which cannot load electron, and @logger imports it (see the import-graph test).
 
 interface JournalEntry {
   idx: number
@@ -16,115 +14,47 @@ interface JournalEntry {
   tag: string
 }
 
-interface AppliedRow {
-  // drizzle's `id SERIAL PRIMARY KEY` is not an INTEGER PRIMARY KEY alias in
-  // SQLite, so inserted ids are NULL — address the row by its stable rowid.
-  rowId: number
-  hash: string
-  created_at: number
-}
-
-// drizzle-orm splits each migration file on this marker; the heal must execute
-// the same statement granularity so one already-applied statement can be
-// skipped without aborting the rest of the migration.
-const STATEMENT_BREAKPOINT = '--> statement-breakpoint'
-
-// Statements whose failure means "the target object already exists" — the
-// expected outcome when a migration was EDITED after release (rebased): the
-// old file's objects are present and the new file re-declares them alongside
-// its delta. Any other error is real and must abort.
-const ALREADY_APPLIED = [/already exists/i, /duplicate column name/i]
-
-// When every journal entry is already applied, later migrations have evolved
-// the schema PAST the edited file — an object it touches may legitimately be
-// gone by now (e.g. 0042 alters a table 0049 drops). Skipping is the correct
-// outcome there; with unapplied migrations remaining, a missing object means
-// the new delta is genuinely broken and must abort.
-const OBJECT_REMOVED = [/no such table/i, /no such column/i, /no such index/i]
-
 /**
- * Heal the migration-rebase class of boot failure (issue #11).
+ * Name the shipped migrations whose re-date makes drizzle's migrator fail on
+ * this database, or return null when that is not what is happening.
  *
- * drizzle-orm's migrator is watermark-based: it re-runs every migration whose
- * journal `when` is newer than the latest `__drizzle_migrations.created_at`,
- * and it never compares hashes. When a SHIPPED migration is edited upstream
- * (new statements + a newer `when`), an upgraded database re-runs it from the
- * top and dies on the first `CREATE TABLE` ("table … already exists") —
- * DbService init fails and the app cannot start.
- *
- * Detection: the applied rows and the journal entries align one-to-one by
- * insertion order; a hash or `when` mismatch at index i means the migration
- * was edited after it was applied. Healing: execute the new file statement by
- * statement, tolerating "already exists"/"duplicate column" (the old file's
- * work), then re-point that row to the new hash + `when`. The drizzle migrator
- * then sees an up-to-date watermark and runs only genuinely new migrations.
- *
- * Pure function over an injected connection (same contract as
- * repairLegacyAgentSessionTrees) so DbService, the test harness and the
- * backup-restore pipeline all share the heal. No-ops on fresh installs.
+ * Read-only by design. An applied row that differs from the shipped file is a
+ * supported state: the watermark migrator never revisits an entry whose `when`
+ * is unchanged (appliedChain.ts accepts earlier revisions of 0042), and
+ * re-running a shipped file duplicates its unguarded backfills. Nothing here
+ * repairs the database — a real re-date needs a reviewed one-off repair
+ * (issue #11). Never called on the success path.
  */
-export function healMigrationRebase(db: DbType, migrationsFolder: string): void {
-  const journalPath = join(migrationsFolder, 'meta', '_journal.json')
-  if (!existsSync(journalPath)) return
-  if (!db.get(sql`SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = '__drizzle_migrations'`)) return
-
-  let entries: JournalEntry[]
+export function describeMigrationRebase(db: DbType, migrationsFolder: string): string | null {
   try {
-    entries = (JSON.parse(readFileSync(journalPath, 'utf8')) as { entries?: JournalEntry[] }).entries ?? []
-  } catch {
-    // Unreadable journal: let drizzle's migrator report it on its own terms.
-    return
-  }
-  if (entries.length === 0) return
-
-  const rows = db.all<AppliedRow>(
-    sql`SELECT rowid AS rowId, hash, created_at FROM __drizzle_migrations ORDER BY rowid ASC`
-  )
-  if (rows.length === 0) return
-  if (rows.length > entries.length) {
-    // Cannot align row → entry; leave the migrator's own error surface intact.
-    return
-  }
-
-  const files = entries.map((entry) => readMigration(entry, migrationsFolder))
-  let firstRebased = -1
-  for (let i = 0; i < rows.length; i += 1) {
-    const file = files[i]
-    if (!file) return // a journal entry without its file: let drizzle report that
-    if (rows[i].hash !== file.hash || Number(rows[i].created_at) !== entries[i].when) {
-      firstRebased = i
-      break
+    const journalPath = join(migrationsFolder, 'meta', '_journal.json')
+    if (!existsSync(journalPath)) return null
+    const entries = (JSON.parse(readFileSync(journalPath, 'utf8')) as { entries?: JournalEntry[] }).entries ?? []
+    if (!db.get(sql`SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = '__drizzle_migrations'`)) {
+      return null
     }
-  }
-  if (firstRebased === -1) return
+    const rows = db.all<{ created_at: number }>(sql`SELECT created_at FROM __drizzle_migrations ORDER BY rowid ASC`)
+    if (rows.length === 0 || rows.length > entries.length) return null
 
-  const fullyApplied = rows.length === entries.length
-  for (let i = firstRebased; i < rows.length; i += 1) {
-    const file = files[i]
-    if (!file) return
-    db.transaction((tx) => {
-      for (const statement of file.statements) {
-        if (!statement.trim()) continue
-        try {
-          tx.run(sql.raw(statement))
-        } catch (error) {
-          const message = errorChainText(error)
-          if (ALREADY_APPLIED.some((pattern) => pattern.test(message))) continue
-          if (fullyApplied && OBJECT_REMOVED.some((pattern) => pattern.test(message))) continue
-          throw new Error(`Rebase heal failed in ${entries[i].tag}: ${message}`, { cause: error })
-        }
-      }
-      tx.run(
-        sql`UPDATE __drizzle_migrations SET hash = ${file.hash}, created_at = ${entries[i].when} WHERE rowid = ${rows[i].rowId}`
-      )
+    const journalWhens = new Set(entries.map((entry) => entry.when))
+    const watermark = Math.max(...rows.map((row) => Number(row.created_at)))
+    const reDated = entries.slice(0, rows.length).filter((entry, index) => {
+      const appliedAs = Number(rows[index].created_at)
+      // Above the watermark the migrator re-runs the entry; an applied
+      // timestamp absent from the journal means a re-date, not a shift.
+      return entry.when > watermark && appliedAs !== entry.when && !journalWhens.has(appliedAs)
     })
+    return reDated.length === 0 ? null : reDated.map((entry) => `${entry.tag} (now dated ${entry.when})`).join(', ')
+  } catch {
+    // A diagnosis must never hide the migrator's own error.
+    return null
   }
 }
 
 /**
  * drizzle wraps driver errors in DrizzleQueryError ("Failed query: …") and
- * keeps the SQLite text on `cause` — the tolerated-pattern match must read
- * the whole chain, not just the wrapper message.
+ * keeps the SQLite text on `cause` — the caller must read the whole chain,
+ * not just the wrapper message.
  */
 export function errorChainText(error: unknown): string {
   const parts: string[] = []
@@ -139,15 +69,4 @@ export function errorChainText(error: unknown): string {
     }
   }
   return parts.join(' | ')
-}
-
-/** Hash + statement split exactly as drizzle-orm's readMigrationFiles does. */
-function readMigration(entry: JournalEntry, folder: string): { hash: string; statements: string[] } | null {
-  const file = join(folder, `${entry.tag}.sql`)
-  if (!existsSync(file)) return null
-  const raw = readFileSync(file).toString()
-  return {
-    hash: createHash('sha256').update(raw).digest('hex'),
-    statements: raw.split(STATEMENT_BREAKPOINT)
-  }
 }

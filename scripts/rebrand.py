@@ -1400,52 +1400,57 @@ def apply_neuralos_integration():
                     f.write(text)
                 patches.append(f"{name}: neuralOS MCP keys added")
 
-    # 8. DbService migration-rebase self-heal (issue #11). The module + test
-    #    are carried by the workflows' db-heal keep/restore; this wires the
-    #    upstream-owned call site. Retargeted 2026-12-13: upstream split the
-    #    body out of applyMigrations.ts into runMigrations.ts.
-    patch_file(
-        "src/main/data/db/runMigrations.ts",
-        [
-            (
-                "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
-                "import { errorChainText, healMigrationRebase } from './healMigrationRebase'\n"
-                "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
-            ),
-            (
-                "  const repairedEdges = repairLegacyAgentSessionTrees(db, migrationsFolder)\n",
-                "  const repairedEdges = repairLegacyAgentSessionTrees(db, migrationsFolder)\n"
-                "  // A shipped migration edited after release (rebase) makes drizzle's\n"
-                "  // watermark re-run it and die on the first already-created object. Heal\n"
-                "  // the applied rows before the migrator sees them (issue #11).\n"
-                "  healMigrationRebase(db, migrationsFolder)\n",
-            ),
-        ],
-    )
+    # 8. Migration-rebase failure message (issue #11). The module + test are
+    #    carried by the workflows' db-heal keep/restore; it is read-only: it
+    #    names the re-dated migration when the migrator fails, and never
+    #    writes to the database (v2.2.65–2.2.67 shipped a self-heal that did).
+    #    The import is added only when the failure message landed, so an
+    #    upstream rewrite of the migrate() block cannot leave an unused import.
     _run_migrations = os.path.join(ROOT, "src/main/data/db/runMigrations.ts")
+    _old = "  try {\n    migrate(db, { migrationsFolder })\n  } finally {"
+    _new = (
+        "  try {\n    migrate(db, { migrationsFolder })\n"
+        "  } catch (error) {\n"
+        "    const message = errorChainText(error)\n"
+        "    if (/already exists|duplicate column name/i.test(message)) {\n"
+        "      const reDated = describeMigrationRebase(db, migrationsFolder)\n"
+        "      throw new Error(\n"
+        "        'Migration failed on an object that already exists. ' +\n"
+        "          (reDated\n"
+        "            ? 'A shipped migration was re-dated after release and is being re-run on this database: ' +\n"
+        "              `${reDated}. It needs a reviewed one-off repair: https://github.com/DrOlu/SuperAgent/issues/11 `\n"
+        "            : '') +\n"
+        "          `Original error: ${message}`,\n"
+        "        { cause: error }\n"
+        "      )\n"
+        "    }\n"
+        "    throw error\n"
+        "  } finally {"
+    )
+    _message_landed = False
     if os.path.exists(_run_migrations):
         with open(_run_migrations, "r", encoding="utf-8") as f:
             _t = f.read()
-        _old = "  try {\n    migrate(db, { migrationsFolder })\n  } finally {"
-        _new = (
-            "  try {\n    migrate(db, { migrationsFolder })\n"
-            "  } catch (error) {\n"
-            "    const message = errorChainText(error)\n"
-            "    if (/already exists|duplicate column name/i.test(message)) {\n"
-            "      throw new Error(\n"
-            "        'Migration failed on an object that already exists — a shipped migration was ' +\n"
-            "          `edited upstream after release (rebase) and the self-heal did not cover it. Original error: ${message}`,\n"
-            "        { cause: error }\n"
-            "      )\n"
-            "    }\n"
-            "    throw error\n"
-            "  } finally {"
-        )
-        if _new not in _t and _old in _t:
-            _t = _t.replace(_old, _new, 1)
+        if _new in _t:
+            _message_landed = True
+        elif _old in _t:
             with open(_run_migrations, "w", encoding="utf-8") as f:
-                f.write(_t)
-            patches.append("runMigrations.ts rebase-class crash message")
+                f.write(_t.replace(_old, _new, 1))
+            patches.append("runMigrations.ts: names re-dated migrations when the migrator fails")
+            _message_landed = True
+        else:
+            patches.append("WARN runMigrations.ts: migrate() anchor missing — failure message left as upstream")
+    if _message_landed:
+        patch_file(
+            "src/main/data/db/runMigrations.ts",
+            [
+                (
+                    "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
+                    "import { describeMigrationRebase, errorChainText } from './healMigrationRebase'\n"
+                    "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
+                ),
+            ],
+        )
 
     # 7. tsconfig.web.json — upstream includes tests/__mocks__/**/* in the
     #    renderer typecheck project but declares no @main/* alias there, so

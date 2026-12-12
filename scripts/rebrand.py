@@ -120,9 +120,14 @@ TEXT_EXT = {
 }
 
 SKIP_DIRS = {
-    ".git", "node_modules", ".next", "dist", "out", "release",
+    ".git", "node_modules", ".next", "dist", "out",
     "patches",  # pnpm patches are byte-exact diffs vs upstream packages — must NOT be altered
 }
+# Build-output dirs are skipped at the repository ROOT only. The name must not
+# be matched by segment: upstream keeps release TOOLING under scripts/release/,
+# which hardcodes resources/cherry-studio paths that the token replace must
+# rewrite (skipping it broke the Dec 12-13 builds: the vite release-metadata
+# plugin read resources/cherry-studio/release-history.json after the rename).
 SKIP_PATHS = {
     ".github/workflows/rebrand.yml",
     ".github/workflows/superagent-build.yml",
@@ -180,10 +185,15 @@ def trim_electron_languages():
     changed_files.append("electron-builder.yml:electronLanguages")
 
 
+SKIP_ROOT_DIRS = {"release"}
+
+
 def should_skip(path):
     r = rel(path)
     parts = r.split(os.sep)
     if any(p in SKIP_DIRS for p in parts):
+        return True
+    if parts and parts[0] in SKIP_ROOT_DIRS:
         return True
     for sp in SKIP_PATHS:
         if r == sp or r.startswith(sp):
@@ -357,7 +367,8 @@ def _looks_like_regex(text, i):
 
 def walk_and_rebrand():
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS
+                       and not (os.path.abspath(dirpath) == ROOT and d in SKIP_ROOT_DIRS)]
         for fn in filenames:
             fp = os.path.join(dirpath, fn)
             if should_skip(fp):
@@ -443,7 +454,8 @@ def delete_zh_docs():
             changed_files.append("deleted-zh:" + relp)
     # any README.zh-CN.md / *.zh.md scattered anywhere
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS
+                       and not (os.path.abspath(dirpath) == ROOT and d in SKIP_ROOT_DIRS)]
         for fn in filenames:
             if fn.endswith(".zh-CN.md") or fn.endswith(".zh.md"):
                 fp = os.path.join(dirpath, fn)

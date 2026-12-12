@@ -9,7 +9,7 @@ const { validateReleaseArtifacts } = require('./validate-release-artifacts')
 async function selectReleaseUpload({ platform, tag, architecture, distDirectory = 'dist' }) {
   const options = {
     platform,
-    productName: 'Cherry Studio',
+    productName: 'SuperAgent',
     version: tag.slice(1),
     distDirectory,
     architecture
@@ -59,7 +59,7 @@ async function selectReleaseUpload({ platform, tag, architecture, distDirectory 
     })
   )
   if (platform === 'linux' && architecture !== 'arm64' && !tag.includes('-')) {
-    sources['common/release-history.json'] = 'resources/cherry-studio/release-history.json'
+    sources['common/release-history.json'] = 'resources/superagent/release-history.json'
   }
   return sources
 }

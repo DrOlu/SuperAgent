@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 from qcloud_cos import CosConfig, CosS3Client
 from qcloud_cos.cos_exception import CosServiceError
 
-BUCKET = "cherry-studio-1366585212"
+BUCKET = "superagent-1366585212"
 BUNDLE_CACHE_PREFIX = "releases-cache/js-bundle/v1"
 PLATFORMS = ("windows", "mac", "linux")
 

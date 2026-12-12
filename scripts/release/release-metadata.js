@@ -75,7 +75,7 @@ function readReleaseMetadata(rootDir) {
   if (typeof releaseNotes !== 'string' || !releaseNotes.trim()) {
     throw new Error('electron-builder.yml must define non-empty releaseInfo.releaseNotes')
   }
-  const historySource = fs.readFileSync(path.join(rootDir, 'resources/cherry-studio/release-history.json'), 'utf8')
+  const historySource = fs.readFileSync(path.join(rootDir, 'resources/superagent/release-history.json'), 'utf8')
   const releaseHistory = parseReleaseHistory(historySource)
   validateCurrentReleaseHistory({ releaseNotes, version: pkg.version }, releaseHistory)
 

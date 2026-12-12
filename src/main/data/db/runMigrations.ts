@@ -5,6 +5,7 @@ import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
 
 import { CUSTOM_SQL_STATEMENTS } from './customSqls'
+import { errorChainText, healMigrationRebase } from './healMigrationRebase'
 import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'
 import type { DbType } from './types'
 
@@ -18,6 +19,10 @@ import type { DbType } from './types'
  */
 export function runMigrations(db: DbType, migrationsFolder: string) {
   const repairedEdges = repairLegacyAgentSessionTrees(db, migrationsFolder)
+  // A shipped migration edited after release (rebase) makes drizzle's
+  // watermark re-run it and die on the first already-created object. Heal
+  // the applied rows before the migrator sees them (issue #11).
+  healMigrationRebase(db, migrationsFolder)
 
   // SQLite ignores foreign_keys changes inside Drizzle's transaction. Disable it first
   // so dropping a rebuilt parent table cannot cascade-delete its children.
@@ -25,6 +30,16 @@ export function runMigrations(db: DbType, migrationsFolder: string) {
   db.run(sql.raw('PRAGMA foreign_keys = OFF'))
   try {
     migrate(db, { migrationsFolder })
+  } catch (error) {
+    const message = errorChainText(error)
+    if (/already exists|duplicate column name/i.test(message)) {
+      throw new Error(
+        'Migration failed on an object that already exists — a shipped migration was ' +
+          `edited upstream after release (rebase) and the self-heal did not cover it. Original error: ${message}`,
+        { cause: error }
+      )
+    }
+    throw error
   } finally {
     db.run(sql.raw(`PRAGMA foreign_keys = ${enforced ? 'ON' : 'OFF'}`))
   }

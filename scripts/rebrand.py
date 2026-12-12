@@ -1343,12 +1343,57 @@ def apply_neuralos_integration():
             "                      )}",
         )],
     )
+    # 6b. Every locale must carry the neuralOS MCP keys. The e2e smoke test
+    #     types the locale catalogs, so a key present in one file and absent
+    #     from another is a compile error (Dec 8-11 builds failed exactly so:
+    #     16 of 18 locales lacked these two keys). English values are fine —
+    #     i18n:check rejects placeholders/empty values, not untranslated text.
+    locales_dir = os.path.join(ROOT, "src/renderer/i18n/locales")
+    if os.path.isdir(locales_dir):
+        neuralos_desc = (
+            "neuralOS instances — on-device data agents over verified probe menus. "
+            "Ask plain-English questions about a data source; the local engine picks "
+            "the probe and the instance bridge executes it. Configure the instances "
+            "directory via NEURALOS_INSTANCES_DIR."
+        )
+        locale_additions = [
+            (
+                '"settings.mcp.builtinServersDescriptions.no":',
+                '"settings.mcp.builtinServersDescriptions.neuralos": '
+                + json.dumps(neuralos_desc, ensure_ascii=False) + ',\n  ',
+            ),
+            (
+                '"settings.mcp.newServer":',
+                '"settings.mcp.neuralos.get_api_key": "Obtain API Key",\n  ',
+            ),
+        ]
+        for name in sorted(os.listdir(locales_dir)):
+            if not name.endswith(".json"):
+                continue
+            path = os.path.join(locales_dir, name)
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read()
+            changed = False
+            for anchor_line, insertion in locale_additions:
+                key = insertion.split('":', 1)[0].strip('"') if '":' in insertion else ""
+                if f'"{key}"' in text:
+                    continue
+                if anchor_line not in text:
+                    patches.append(f"WARN {name}: locale anchor missing for {key}")
+                    continue
+                text = text.replace(anchor_line, insertion + anchor_line, 1)
+                changed = True
+            if changed:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(text)
+                patches.append(f"{name}: neuralOS MCP keys added")
+
     # 8. DbService migration-rebase self-heal (issue #11). The module + test
     #    are carried by the workflows' db-heal keep/restore; this wires the
-    #    upstream-owned call site — imports, the heal call before the
-    #    migrator, and a clearer crash for any rebase the heal cannot cover.
+    #    upstream-owned call site. Retargeted 2026-12-13: upstream split the
+    #    body out of applyMigrations.ts into runMigrations.ts.
     patch_file(
-        "src/main/data/db/applyMigrations.ts",
+        "src/main/data/db/runMigrations.ts",
         [
             (
                 "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
@@ -1356,8 +1401,8 @@ def apply_neuralos_integration():
                 "import { repairLegacyAgentSessionTrees } from './repairLegacyAgentSessionTrees'",
             ),
             (
-                "  repairLegacyAgentSessionTrees(db, migrationsFolder)\n",
-                "  repairLegacyAgentSessionTrees(db, migrationsFolder)\n"
+                "  const repairedEdges = repairLegacyAgentSessionTrees(db, migrationsFolder)\n",
+                "  const repairedEdges = repairLegacyAgentSessionTrees(db, migrationsFolder)\n"
                 "  // A shipped migration edited after release (rebase) makes drizzle's\n"
                 "  // watermark re-run it and die on the first already-created object. Heal\n"
                 "  // the applied rows before the migrator sees them (issue #11).\n"
@@ -1365,9 +1410,9 @@ def apply_neuralos_integration():
             ),
         ],
     )
-    _apply_migrations = os.path.join(ROOT, "src/main/data/db/applyMigrations.ts")
-    if os.path.exists(_apply_migrations):
-        with open(_apply_migrations, "r", encoding="utf-8") as f:
+    _run_migrations = os.path.join(ROOT, "src/main/data/db/runMigrations.ts")
+    if os.path.exists(_run_migrations):
+        with open(_run_migrations, "r", encoding="utf-8") as f:
             _t = f.read()
         _old = "  try {\n    migrate(db, { migrationsFolder })\n  } finally {"
         _new = (
@@ -1386,9 +1431,9 @@ def apply_neuralos_integration():
         )
         if _new not in _t and _old in _t:
             _t = _t.replace(_old, _new, 1)
-            with open(_apply_migrations, "w", encoding="utf-8") as f:
+            with open(_run_migrations, "w", encoding="utf-8") as f:
                 f.write(_t)
-            patches.append("applyMigrations.ts rebase-class crash message")
+            patches.append("runMigrations.ts rebase-class crash message")
 
     # 7. tsconfig.web.json — upstream includes tests/__mocks__/**/* in the
     #    renderer typecheck project but declares no @main/* alias there, so

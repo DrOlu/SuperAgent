@@ -35,6 +35,13 @@ const STATEMENT_BREAKPOINT = '--> statement-breakpoint'
 // its delta. Any other error is real and must abort.
 const ALREADY_APPLIED = [/already exists/i, /duplicate column name/i]
 
+// When every journal entry is already applied, later migrations have evolved
+// the schema PAST the edited file — an object it touches may legitimately be
+// gone by now (e.g. 0042 alters a table 0049 drops). Skipping is the correct
+// outcome there; with unapplied migrations remaining, a missing object means
+// the new delta is genuinely broken and must abort.
+const OBJECT_REMOVED = [/no such table/i, /no such column/i, /no such index/i]
+
 /**
  * Heal the migration-rebase class of boot failure (issue #11).
  *
@@ -101,6 +108,7 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
     journal: entries.length
   })
 
+  const fullyApplied = rows.length === entries.length
   for (let i = firstRebased; i < rows.length; i += 1) {
     const file = files[i]
     if (!file) return
@@ -113,6 +121,10 @@ export function healMigrationRebase(db: DbType, migrationsFolder: string): void 
         } catch (error) {
           const message = errorChainText(error)
           if (ALREADY_APPLIED.some((pattern) => pattern.test(message))) {
+            skipped += 1
+            continue
+          }
+          if (fullyApplied && OBJECT_REMOVED.some((pattern) => pattern.test(message))) {
             skipped += 1
             continue
           }

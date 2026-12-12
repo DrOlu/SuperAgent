@@ -206,6 +206,23 @@ describe('healMigrationRebase', () => {
       expect(journalRows()[0].hash).toBe(hashOf('0000_init'))
     })
 
+
+    it('aborts on a missing object while unapplied migrations remain', () => {
+      // rows < entries: the new delta must work against the current schema;
+      // a "no such table" here is a broken edit, not schema evolution.
+      // the shared fixture already applied two rows; rewrite files+journal only
+      writeMigration('0000_init', 'CREATE TABLE alpha (id integer primary key);')
+      writeMigration('0001_edit', 'ALTER TABLE ghost ADD COLUMN note text;')
+      writeMigration('0002_later', 'CREATE TABLE later (id integer primary key);')
+      writeJournal([
+        { idx: 0, when: W0, tag: '0000_init' },
+        { idx: 1, when: W0 + 50_000, tag: '0001_edit' },
+        { idx: 2, when: W0 + 60_000, tag: '0002_later' }
+      ])
+
+      expect(() => healMigrationRebase(db, folder)).toThrow(/Rebase heal failed in 0001_edit/)
+    })
+
     it('propagates a real error and rolls the migration’s statements back', () => {
       writeMigration(
         '0000_init',

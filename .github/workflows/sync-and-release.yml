@@ -20,6 +20,10 @@ on:
         description: "Exact version to release (e.g. 2.0.6). Omit to auto-bump patch."
         required: false
         default: ""
+      allow_migration_redate:
+        description: "Migration tags (comma-separated) whose re-date was reviewed. The sync refuses to ship a re-dated migration otherwise."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -92,6 +96,7 @@ jobs:
           cp -a scripts/superagent-ui-overlay.sh /tmp/keep/scripts/
           cp -a scripts/superagent-brand-sweep.py /tmp/keep/scripts/
           cp -a scripts/check-packaging-closure.mjs /tmp/keep/scripts/
+          cp -a scripts/check-migration-redates.py /tmp/keep/scripts/
           # SuperAgent provider preset + seeder (403 fix carriers) — saved
           # before the wipe and replanted after, since upstream owns these paths.
           mkdir -p /tmp/keep/providers
@@ -135,8 +140,8 @@ jobs:
           if [ -f src/main/ai/mcp/servers/__tests__/neuralosConformance.test.ts ]; then
             cp src/main/ai/mcp/servers/__tests__/neuralosConformance.test.ts /tmp/keep/neuralos-test/
           fi
-          # DbService migration-rebase self-heal (issue #11): a new module +
-          # test in upstream-owned directories — nothing else preserves them.
+          # Migration-rebase guard (issue #11): a module + tests in
+          # upstream-owned directories — nothing else preserves them.
           mkdir -p /tmp/keep/db-heal
           if [ -f src/main/data/db/healMigrationRebase.ts ]; then
             cp src/main/data/db/healMigrationRebase.ts /tmp/keep/db-heal/
@@ -186,6 +191,7 @@ jobs:
           cp /tmp/keep/scripts/superagent-ui-overlay.sh scripts/superagent-ui-overlay.sh
           cp /tmp/keep/scripts/superagent-brand-sweep.py scripts/superagent-brand-sweep.py
           cp /tmp/keep/scripts/check-packaging-closure.mjs scripts/check-packaging-closure.mjs
+          cp /tmp/keep/scripts/check-migration-redates.py scripts/check-migration-redates.py
           chmod +x scripts/check-packaging-closure.mjs
           # SuperAgent provider preset + seeder (403 fix carriers)
           mkdir -p src/shared/data/presets src/main/data/db/seeding/seeders
@@ -256,6 +262,17 @@ jobs:
       - name: Run rebrand
         if: steps.check.outputs.do_release == 'true'
         run: python3 scripts/rebrand.py .
+
+      - name: Refuse a re-dated shipped migration (issue #11)
+        if: steps.check.outputs.do_release == 'true'
+        run: |
+          python3 scripts/check-migration-redates.py --selftest
+          mkdir -p /tmp/previous-migrations
+          git archive HEAD migrations/sqlite-drizzle | tar -x -C /tmp/previous-migrations
+          python3 scripts/check-migration-redates.py \
+            --previous /tmp/previous-migrations/migrations/sqlite-drizzle \
+            --current migrations/sqlite-drizzle \
+            --allow "${{ github.event.inputs.allow_migration_redate }}"
 
       - name: Gate conformance exam (GATE_VERSION 1)
         if: steps.check.outputs.do_release == 'true'

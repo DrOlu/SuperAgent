@@ -11,6 +11,10 @@ on:
         description: "Branch to push the rebranded tree to (default main)"
         required: false
         default: "main"
+      allow_migration_redate:
+        description: "Migration tags (comma-separated) whose re-date was reviewed. The push is refused for a re-dated migration otherwise."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -66,8 +70,8 @@ jobs:
           if [ -f src/main/ai/mcp/servers/__tests__/neuralosConformance.test.ts ]; then
             cp src/main/ai/mcp/servers/__tests__/neuralosConformance.test.ts /tmp/seed/neuralos-test/
           fi
-          # DbService migration-rebase self-heal (issue #11): a new module +
-          # test in upstream-owned directories — nothing else preserves them.
+          # Migration-rebase guard (issue #11): a module + tests in
+          # upstream-owned directories — nothing else preserves them.
           mkdir -p /tmp/seed/db-heal
           if [ -f src/main/data/db/healMigrationRebase.ts ]; then
             cp src/main/data/db/healMigrationRebase.ts /tmp/seed/db-heal/
@@ -129,6 +133,7 @@ jobs:
           cp /tmp/seed/scripts/generate_icons.sh scripts/generate_icons.sh
           cp /tmp/seed/scripts/superagent-ui-overlay.sh scripts/superagent-ui-overlay.sh
           cp /tmp/seed/scripts/check-packaging-closure.mjs scripts/check-packaging-closure.mjs
+          cp /tmp/seed/scripts/check-migration-redates.py scripts/check-migration-redates.py
           chmod +x scripts/generate_icons.sh scripts/superagent-ui-overlay.sh scripts/check-packaging-closure.mjs
           # SuperAgent UI theme files (whole-file restorations; the overlay
           # script re-applies the in-place token edits after the rebrand)
@@ -191,6 +196,16 @@ jobs:
 
       - name: Run rebrand script
         run: python3 scripts/rebrand.py .
+
+      - name: Refuse a re-dated shipped migration (issue #11)
+        run: |
+          python3 scripts/check-migration-redates.py --selftest
+          mkdir -p /tmp/previous-migrations
+          git archive HEAD migrations/sqlite-drizzle | tar -x -C /tmp/previous-migrations
+          python3 scripts/check-migration-redates.py \
+            --previous /tmp/previous-migrations/migrations/sqlite-drizzle \
+            --current migrations/sqlite-drizzle \
+            --allow "${{ github.event.inputs.allow_migration_redate }}"
 
       - name: Brand sweep locales (values only)
         run: python3 scripts/superagent-brand-sweep.py .

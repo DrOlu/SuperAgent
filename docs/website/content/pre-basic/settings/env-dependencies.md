@@ -4,9 +4,11 @@ icon: terminal
 
 # 
 
+<a id=""></a>
+
  ** SuperAgent ** [MCP ](../../advanced-basic/extensions/mcp/)[](../../advanced-basic/extensions/skills.md)[](../../advanced-basic/agent.md)  `uv``bun` SuperAgent 
 
- ` → `
+ ` →  → `
 
 <figure><img src="../../assets/edd81af2d8627638562b77e3.webp" alt=""><figcaption><p></p></figcaption></figure>
 

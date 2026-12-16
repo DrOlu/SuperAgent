@@ -23,7 +23,7 @@ icon: grid-2
 {% step %}
 ### 
 
- Tab  `+`
+[](../../../superagent/preview/launchpad.md)
 {% endstep %}
 
 {% step %}
@@ -65,7 +65,7 @@ icon: grid-2
 
 SuperAgent 
 
-* **** `+`  ****
+* **** ****
 * **** ****  ****
 * **Keep Alive**
 * **** `+`URLLogo

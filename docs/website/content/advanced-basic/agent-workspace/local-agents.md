@@ -5,7 +5,7 @@ icon: terminal
 
 # 
 
-→ CodexClaude CodeCursor 
+→→ CodexClaude CodeCursor 
 
 ##  Codex 
 

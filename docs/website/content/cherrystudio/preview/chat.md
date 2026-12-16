@@ -6,6 +6,8 @@ icon: message
 
  SuperAgent  **** → 
 
+ `+` [](launchpad.md) `+` 
+
 {% hint style="info" %}
  [](chat.md#)  [](../../advanced-basic/agent.md) 
 {% endhint %}

@@ -126,6 +126,7 @@
         * [SearXNG ](pre-basic/websearch/searxng.md)
       * [](pre-basic/settings/doc-process.md)
       * [OCR](pre-basic/settings/ocr.md)
+      * [](pre-basic/settings/env-dependencies.md)
     * ****
       * [](pre-basic/settings/display.md)
         * [ CSS](pre-basic/personalization-settings/custom-css.md)
@@ -137,7 +138,6 @@
       * [](pre-basic/settings/device-connections.md)
     * ****
       * [](pre-basic/settings/general.md)
-      * [](pre-basic/settings/env-dependencies.md)
   * [](pre-basic/data-settings/README.md)
     * [WebDAV ](pre-basic/data-settings/webdav.md)
     * [S3 ](pre-basic/data-settings/s3-compatible.md)
@@ -180,6 +180,7 @@
   * [](contribution/code.md)
   * [](contribution/docs.md)
 * ****
+  * [](contact-us/editions-comparison.md)
   * [](contact-us/questions.md)
 
 ## 

@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-12-09 23:15:48 UTC / 2026-12-10 07:15:48 CST ()
+> ****: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,;in:5:=,=,=;out:6:=">
 
@@ -24,12 +24,9 @@
 | Seedance 2.5<br><code>seedance-2-5</code> | bytedance | - | - |  |  |  |
 | Seedance v1.0 Pro<br><code>seedance-v1-0-pro</code> | bytedance | - | - |  |  |  |
 | Seedance v1.0 Pro Fast<br><code>seedance-v1-0-pro-fast</code> | bytedance | - | - |  |  |  |
-| Seedance v1.5 Pro<br><code>seedance-v1-5-pro</code> | bytedance | - | - |  |  |  |
 | Gemini Omni 1.1 Flash<br><code>gemini-omni-1-1-flash</code> | google | <span title="1,048,576">1.05M</span> | - |  |  |  |
-| Gemini Omni Flash Preview<br><code>gemini-omni-flash-preview</code> | google | <span title="1,000,000">1M</span> | <span title="65,536">64K</span> |  |  |  |
-| Veo 3.1<br><code>veo-3-1-generate-preview</code> | google | 480 | - |  |  |  |
-| Veo 3.1 fast<br><code>veo-3-1-fast-generate-preview</code> | google | 480 | - |  |  |  |
-| Veo 3.1 lite<br><code>veo-3-1-lite-generate-preview</code> | google | 480 | - |  |  |  |
+| Gemini Omni 1.2 Flash<br><code>gemini-omni-1-2-flash</code> | google | <span title="131,072">128K</span> | - |  |  |  |
+| Gemini Omni Flash Preview<br><code>gemini-omni-flash-preview</code> | google | <span title="1,000,000">1M</span> | <span title="57,920">57.92K</span> |  |  |  |
 | Kling v1<br><code>kling-v1</code> | kling | - | - |  |  |  |
 | Kling v1.5<br><code>kling-v1-5</code> | kling | - | - |  |  |  |
 | Kling v1.6<br><code>kling-v1-6</code> | kling | - | - |  |  |  |
@@ -48,17 +45,15 @@
 | Kling v3.0 Text-to-Video<br><code>kling-v3-0-t2v</code> | kling | - | - |  |  |  |
 | MiniMax H3<br><code>minimax-h3</code> | minimax | - | - |  |  |  |
 | MiniMax H3 Max<br><code>minimax-h3-max</code> | minimax | - | - |  |  |  |
-| cosmos-predict1-5b<br><code>cosmos-predict1-5b</code> | nvidia | - | <span title="4,096">4K</span> |  |  |  |
-| cosmos-transfer1-7b<br><code>cosmos-transfer1-7b</code> | nvidia | - | <span title="4,096">4K</span> |  |  |  |
-| cosmos-transfer2.5-2b<br><code>cosmos-transfer2-5-2b</code> | nvidia | - | <span title="4,096">4K</span> |  |  |  |
 | Runway Aleph<br><code>runway-aleph</code> | runway | - | - |  |  |  |
 | Runway Gen-3 Alpha Turbo<br><code>runway-gen-3a-turbo</code> | runway | - | - |  |  |  |
 | Runway Gen-4 Turbo<br><code>runway-gen-4-turbo</code> | runway | - | - |  |  |  |
-| Veo 3.0<br><code>veo-3-0-generate-001</code> | vercel | - | - |  |  |  |
-| Veo 3.0 Fast Generate<br><code>veo-3-0-fast-generate-001</code> | vercel | - | - |  |  |  |
-| Veo 3.1<br><code>veo-3-1-generate-001</code> | vercel | - | - |  |  |  |
-| Veo 3.1 Fast Generate<br><code>veo-3-1-fast-generate-001</code> | vercel | - | - |  |  |  |
-| Veo 3.1 Lite Generate<br><code>veo-3-1-lite-generate-001</code> | vercel | - | - |  |  |  |
+| HeyGen Video<br><code>heygen-video-1</code> | vercel | - | - |  |  |  |
+| Proteus<br><code>proteus</code> | vercel | - | - |  |  |  |
+| Starlight Precise 2.6<br><code>starlight-precise-2-6</code> | vercel | - | - |  |  |  |
+| Veo 3.1<br><code>veo-3-1-generate-001</code> | vercel | <span title="1,024">1K</span> | - |  |  |  |
+| Veo 3.1 Fast Generate<br><code>veo-3-1-fast-generate-001</code> | vercel | <span title="1,024">1K</span> | - |  |  |  |
+| Veo 3.1 Lite Generate<br><code>veo-3-1-lite-generate-001</code> | vercel | <span title="1,024">1K</span> | - |  |  |  |
 | Wan v2.5 Text-to-Video Preview<br><code>wan-v2-5-t2v-preview</code> | vercel | - | - |  |  |  |
 | Wan v2.6 Image-to-Video<br><code>wan-v2-6-i2v</code> | vercel | - | - |  |  |  |
 | Wan v2.6 Image-to-Video Flash<br><code>wan-v2-6-i2v-flash</code> | vercel | - | - |  |  |  |
@@ -72,7 +67,8 @@
 | Vidu Q3 Pro<br><code>viduq3-pro</code> | vidu | - | - |  |  |  |
 | Vidu Q3 Pro Fast<br><code>viduq3-pro-fast</code> | vidu | - | - |  |  |  |
 | Vidu Q3 Turbo<br><code>viduq3-turbo</code> | vidu | - | - |  |  |  |
-| Grok Imagine<br><code>grok-imagine-video</code> | xai | <span title="1,024">1K</span> | - |  |  |  |
+| Grok Imagine Video<br><code>grok-imagine-video</code> | xai | - | - |  |  |  |
 | Grok Imagine Video 1.5<br><code>grok-imagine-video-1-5</code> | xai | <span title="1,024">1K</span> | - |  |  |  |
+| Grok Imagine Video 1.5 Lite<br><code>grok-imagine-video-1-5-lite</code> | xai | <span title="1,024">1K</span> | - |  |  |  |
 
 </div>

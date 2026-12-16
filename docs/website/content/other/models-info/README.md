@@ -2,16 +2,16 @@
 
  SuperAgent [provider-registry](https://github.com/DrOlu/SuperAgent/tree/main/packages/provider-registry) `-` 
 
-> ****: 2026-12-09 23:15:48 UTC / 2026-12-10 07:15:48 CST () `aaa3ed44813f0ad0`
+> ****: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST () `912addba5def4fc4`
 
 ## 
 
-* [](chat-text.md)314 
-* [](chat-multimodal.md)317 
-* [](image-generation.md)150 
-* [](video-generation.md)64 
-* [](audio.md)52 
-* [](embedding-rerank.md)102 
+* [](chat-text.md)281 
+* [](chat-multimodal.md)371 
+* [](image-generation.md)159 
+* [](video-generation.md)60 
+* [](audio.md)64 
+* [](embedding-rerank.md)104 
 
 ***
 

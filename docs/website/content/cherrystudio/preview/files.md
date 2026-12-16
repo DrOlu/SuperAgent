@@ -10,7 +10,7 @@ icon: folder
 
 ## 
 
- Tab  `+` →→ 
+[](launchpad.md)
 
 <figure><img src="../../assets/656736765ace1408c4a10aff.png" alt=""><figcaption><p></p></figcaption></figure>
 

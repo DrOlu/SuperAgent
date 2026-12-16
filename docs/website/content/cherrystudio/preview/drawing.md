@@ -8,7 +8,7 @@ icon: image
 
 ## 
 
- **+** 
+[](launchpad.md)
 
 <figure><img src="../../assets/edccb9a4f06f53edf63cda21.webp" alt=""><figcaption><p></p></figcaption></figure>
 

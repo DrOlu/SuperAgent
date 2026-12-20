@@ -23,14 +23,14 @@
 2. ****
 
     *  [** → **](https://modelscope.cn/my/myaccesstoken)
-    *  **``** →  → ****__ ![](../../assets/059487cf2b21f10326e1d01a.png)
+    *  **``** →  → ****__ ![](../../assets/0624e44e8c9ff24ba3ecdd38.webp)
 
     > 🔑 ****
 
 ###  2 SuperAgent
 
 *  **SuperAgent** → ** →  → ModelScope**
-*  `API `  ![](../../assets/e5ab20d13b7ff1c637aeccfe.png)
+*  `API `  ![](../../assets/d049172ef6f2de561aa56909.webp)
 *  **``** 
 
 ###  3 API
@@ -38,13 +38,13 @@
 1. ** API **
 
     *  [ModelScope ](https://modelscope.cn/models)
-    * ** `API-Inference`** `API`  ![API ](../../assets/2f4415505bbcf559a512a4d3.png)
+    * ** `API-Inference`** `API`  ![API ](../../assets/685aac89b50e4ab0fad587dc.webp)
 
     > API-Inference 
 2. ** ID**
-   *  →  **Model ID** `damo/nlp_structbert_sentiment-classification_chinese-base` ![ Model ID](../../assets/8e5c1eaafe613b410d069b26.png)
+   *  →  **Model ID** `damo/nlp_structbert_sentiment-classification_chinese-base` ![ Model ID](../../assets/d08355a173ad8336956b1ab9.webp)
 3. ** SuperAgent**
-   *  ` ID`  ID →  →  ![ ID](../../assets/c23501141256c50988b0044e.png)
+   *  ` ID`  ID →  →  ![ ID](../../assets/3f8cd2e4e9354795e2aa9739.webp)
 
 ***
 
@@ -60,7 +60,7 @@
 
 ### 
 
-*  ModelScope →  **``** → **`API `** ![](../../assets/3b41703f297a554813e11078.png)
+*  ModelScope →  **``** → **`API `** ![](../../assets/cae8c809aea7f9c58d2b41c8.webp)
 
 > ⚠️  API-Inference  2000 
 

@@ -69,7 +69,7 @@ icon: globe
 | **Bocha** | API |  |  AI  API +  |
 | **Exa** | API |  |  AI  |
 | **Zhipu** | API |  |  GLM Web Search |
-| **Querit** | API |  |  AI  |
+| **Querit** | API |  · URL  |  AI  |
 | **SearXNG** | API |  |  |
 | **Firecrawl** | API |  |  Markdown |
 | **Jina** | API |  · URL  | Jina Reader ** URL ** |

@@ -78,7 +78,6 @@ icon: wand-magic-sparkles
 |  |  |  |  |  |  |
 | Plan / Small  |  |  |  | Claude Agent | Pi  DeepSeek Harness  |
 |  | Claude/DSH Pi  |  |  |  |  |
-|  |  30  |  |  | Claude Pi | DeepSeek Harness  |
 
 <a id="yong-hu-an-li--he-tong-jian-cha-agent"></a>
 <a id="-agent"></a>

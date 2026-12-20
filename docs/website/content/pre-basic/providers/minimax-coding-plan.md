@@ -16,7 +16,7 @@
 1.  [**MiniMax **](https://platform.minimaxi.com/)
 2.  [**Coding Plan** ](https://platform.minimaxi.com/subscribe/coding-plan?code=FYWiC6CtHy\&source=link)
 
-    <figure><img src="../../assets/e7c5f78ce7b02d24f47e524a.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../../assets/62691dd2e5cad9b85f6cd356.webp" alt=""><figcaption></figcaption></figure>
 3.  **Coding Plan**  `API Key` `sk-` 
 
 <figure><img src="../../assets/b7ad13e5818755c159e9cc7d.webp" alt=""><figcaption></figcaption></figure>
@@ -45,7 +45,7 @@ Coding Plan
 
 1.  ** (Manage)** 
 
-<figure><img src="../../assets/a47dc9b50635537d2cca507d.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/d60c5ba7cadfae1f36e347ac.webp" alt=""><figcaption></figcaption></figure>
 
 2.  **`MiniMax M2.7`**
 

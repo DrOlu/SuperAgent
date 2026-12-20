@@ -79,7 +79,7 @@ Code Mode MCP  MCPOAuth  HTTP
 
 
 * ****
-* ****“”
+* **** ** → ** “”
 * ****
 * ****
 

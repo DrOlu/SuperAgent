@@ -89,7 +89,7 @@ SuperAgent  ****
 Gemini  Gemini  **Nano Banana 2**
 {% endhint %}
 
-<figure><img src="../../assets/8cd27a9baca18c8381e124eb.png" alt=""><figcaption><p> Gemini  Nano Banana 2</p></figcaption></figure>
+<figure><img src="../../assets/19c8faa90505dda834c8a7c4.webp" alt=""><figcaption><p> Gemini  Nano Banana 2</p></figcaption></figure>
 
 ***
 

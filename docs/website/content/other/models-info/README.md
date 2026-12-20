@@ -2,7 +2,7 @@
 
  SuperAgent [provider-registry](https://github.com/DrOlu/SuperAgent/tree/main/packages/provider-registry) `-` 
 
-> ****: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST () `912addba5def4fc4`
+> ****: 2026-12-16 18:47:19 UTC / 2026-12-17 02:47:19 CST () `c9103e6270ffe265`
 
 ## 
 
@@ -11,7 +11,7 @@
 * [](image-generation.md)159 
 * [](video-generation.md)60 
 * [](audio.md)64 
-* [](embedding-rerank.md)104 
+* [](embedding-rerank.md)112 
 
 ***
 

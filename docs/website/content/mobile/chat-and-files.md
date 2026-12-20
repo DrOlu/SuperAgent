@@ -8,7 +8,7 @@ icon: message-circle
 
 ## 
 
- ****
+ **** ****
 
 [](conversation-branches.md)
 
@@ -23,11 +23,6 @@ icon: message-circle
 
 /[](conversation-branches.md)
 
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/search.webp"><img src="../assets/mobile/zh/search.webp" alt="“”"></a><figcaption><p><strong>iPhone </strong> · “”</p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/batch-delete.webp"><img src="../assets/mobile/zh/batch-delete.webp" alt=""></a><figcaption><p><strong>iPhone </strong> · </p></figcaption></figure>
-</div>
-
 ## 
 
  ****“” OCR
@@ -39,10 +34,6 @@ icon: message-circle
  JPEGPNGWebP GIF
 
 
-
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/attach-photo.webp"><img src="../assets/mobile/zh/attach-photo.webp" alt=" →  →  → "></a><figcaption><p><strong>iPhone </strong> ·  →  →  → </p></figcaption></figure>
-</div>
 
 ## 
 

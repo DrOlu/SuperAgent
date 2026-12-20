@@ -8,9 +8,18 @@ icon: plug
 
 
 
+ ** → ** ****
+
+|  |  |
+| --- | --- |
+|  |  |
+| MCP |  |
+| SSH  | [](ssh.md) |
+|  | [](web-search.md) |
+
 ## 
 
-1.  ****
+1.  **** 
 2. “” ****
 3. 
 4.  SuperAgent ****
@@ -19,10 +28,6 @@ icon: plug
 “[]”
 
 ** → ** 
-
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/plugins.webp"><img src="../assets/mobile/zh/plugins.webp" alt=" MCP "></a><figcaption><p><strong>iPhone</strong> ·  MCP </p></figcaption></figure>
-</div>
 
 ## 
 
@@ -103,7 +108,7 @@ Notion  Notion
 
 ##  MCP 
 
-**MCP**** →  → MCP  → **SSH  [SSH ](ssh.md) SSH  MCP 
+**MCP** ** → MCP → **SSH  [SSH ](ssh.md) SSH  MCP 
 
 1.  `https://`
 2.  **OAuth**

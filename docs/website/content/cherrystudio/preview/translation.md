@@ -8,7 +8,7 @@ SuperAgent
 
 ### 
 
-<figure><img src="../../assets/31f39c3dc9286fe1482f2e76.png" alt=""><figcaption><p></p></figcaption></figure>
+<figure><img src="../../assets/001f57bd92696d86a37401af.webp" alt=""><figcaption><p></p></figcaption></figure>
 
 
 

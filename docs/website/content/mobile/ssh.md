@@ -8,7 +8,7 @@ SSH SuperAgent [](remote-chat.md)[](remote-desktop.md)
 
 ## 
 
-1.  **** **SSH ** 
+1.  ** →  → SSH ** ** SSH **
 2.  IP 22
 3. 
 4. 

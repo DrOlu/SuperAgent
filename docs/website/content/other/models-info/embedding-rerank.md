@@ -4,7 +4,7 @@
 
  K / M 1K  1,0001,024 tokens1M  100  tokens 131,072  128,000  128K
 
-> ****: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST ()
+> ****: 2026-12-16 18:47:19 UTC / 2026-12-17 02:47:19 CST ()
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:,,,,,;in:5:=,=,=;out:6:=,=">
 
@@ -79,9 +79,17 @@
 | llama-nemotron-rerank-vl-1b-v2<br><code>llama-nemotron-rerank-vl-1b-v2</code> | meta | <span title="10,240">10K</span> | <span title="4,096">4K</span> |  |  |  |
 | Codestral Embed<br><code>codestral-embed</code> | mistral | <span title="8,192">8K</span> | <span title="3,072">3K</span> |  |  |  |
 | Mistral Embed<br><code>mistral-embed</code> | mistral | <span title="8,000">8K</span> | <span title="3,072">3K</span> |  |  |  |
+| Embed QA 4<br><code>embed-qa-4</code> | nvidia | - | - |  |  |  |
+| Llama 3.2 NeMo Retriever 1B VLM Embed v1<br><code>llama-3-2-nemoretriever-1b-vlm-embed-v1</code> | nvidia | - | - |  |  |  |
+| Llama 3.2 NV-EmbedQA 1B v1<br><code>llama-3-2-nv-embedqa-1b-v1</code> | nvidia | - | - |  |  |  |
+| Nemotron 3.5 Embed 1B<br><code>nemotron-3-5-embed-1b</code> | nvidia | - | - |  |  |  |
+| Nemotron 3.5 Embed 8B<br><code>nemotron-3-5-embed-8b</code> | nvidia | - | - |  |  |  |
+| NV-EmbedQA Mistral 7B v2<br><code>nv-embedqa-mistral-7b-v2</code> | nvidia | - | - |  |  |  |
+| NVCLIP<br><code>nvclip</code> | nvidia | - | - |  |  |  |
 | text-embedding-3-large<br><code>text-embedding-3-large</code> | openai | <span title="8,192">8K</span> | <span title="3,072">3K</span> |  |  |  |
 | text-embedding-3-small<br><code>text-embedding-3-small</code> | openai | <span title="8,192">8K</span> | <span title="1,536">1.5K</span> |  |  |  |
 | text-embedding-ada-002<br><code>text-embedding-ada-002</code> | openai | <span title="8,192">8K</span> | <span title="1,536">1.5K</span> |  |  |  |
+| Arctic Embed L<br><code>arctic-embed-l</code> | snowflake | - | - |  |  |  |
 | Embed v1 0.6b<br><code>pplx-embed-v1-0-6b</code> | vercel | <span title="32,000">32K</span> | - |  |  |  |
 | Embed v1 4b<br><code>pplx-embed-v1-4b</code> | vercel | <span title="32,000">32K</span> | - |  |  |  |
 | Rerank 1<br><code>rerank-1</code> | voyage | <span title="8,000">8K</span> | - |  |  | - |

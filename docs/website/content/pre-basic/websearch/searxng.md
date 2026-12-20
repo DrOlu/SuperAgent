@@ -26,7 +26,7 @@ SuperAgent  SearXNG SearXNG  API
 
 
 
-<figure><img src="../../assets/f7572e7242786dec7c27bb91.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/27f9aef192d09d6b5fe47c73.webp" alt=""><figcaption></figcaption></figure>
 
 #### 2.  SearXNG 
 
@@ -38,13 +38,13 @@ SuperAgent  SearXNG SearXNG  API
 
 <figure><img src="../../assets/5dafa0076ead5eeb692be20b.webp" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../../assets/b1fe9a5844d2d6f7bc0a838a.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/ee195311231414fe180b0597.webp" alt=""><figcaption></figcaption></figure>
 
 #### 3. 
 
  **images** 
 
-<figure><img src="../../assets/7c1012848c3c6094596c91a1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/1999cbf57b81beae1b296202.webp" alt=""><figcaption></figcaption></figure>
 
 
 
@@ -52,15 +52,15 @@ SuperAgent  SearXNG SearXNG  API
 
 
 
-<figure><img src="../../assets/0d16c62b496005cda1bffce3.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/690593bc8d567973702383a2.webp" alt=""><figcaption></figcaption></figure>
 
  `8085` 
 
-<figure><img src="../../assets/9886d746078c3285007a8da6.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/0e7c25a86936bbbb18562228.webp" alt=""><figcaption></figcaption></figure>
 
  SearXNG 
 
-<figure><img src="../../assets/4a60cdbf629c607c929177a0.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/f570ab526343c07e58b8cb26.webp" alt=""><figcaption></figcaption></figure>
 
 
 
@@ -273,7 +273,7 @@ SearXNG  SuperAgent
 
  Docker Files 
 
-<figure><img src="../../assets/c60179784ede7bfc8e494149.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../assets/5429ac948b914c393c4d7131.webp" alt=""><figcaption></figcaption></figure>
 
 
 

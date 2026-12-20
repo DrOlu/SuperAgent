@@ -10,10 +10,7 @@ SuperAgent  AndroidiPhone  iPad
 - ****[](#)
 - ****[ AI ](diagnostics.md)[](troubleshooting.md)
 
-<div data-mobile-gallery="pair">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/sidebar.webp"><img src="../assets/mobile/zh/sidebar.webp" alt=""></a><figcaption><p><strong>iPhone</strong> · </p></figcaption></figure>
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/iphone-conversation.webp"><img src="../assets/mobile/zh/iphone-conversation.webp" alt=""></a><figcaption><p><strong>iPhone · </strong> · </p></figcaption></figure>
-</div>
+ ****  ****  **** [](quick-start.md)
 
 ## 
 

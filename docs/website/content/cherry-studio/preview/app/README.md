@@ -47,7 +47,7 @@ icon: grid-2
 
  `☰` 
 
-<figure><img src="../../../assets/0e610c383d3c55d1465b0acb.png" alt=""><figcaption><p> / </p></figcaption></figure>
+<figure><img src="../../../assets/89359c6aa0718728bff53523.webp" alt=""><figcaption><p> / </p></figcaption></figure>
 
 ****
 

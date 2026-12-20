@@ -23,10 +23,6 @@ icon: languages
 
 
 
-<div data-mobile-gallery="single">
-<figure data-mobile-shot="phone"><a href="../assets/mobile/zh/reply-translate.webp"><img src="../assets/mobile/zh/reply-translate.webp" alt=""></a><figcaption><p><strong>iPhone </strong> · </p></figcaption></figure>
-</div>
-
 ## 
 
 ****HTML  Markdown 

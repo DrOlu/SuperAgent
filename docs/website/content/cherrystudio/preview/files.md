@@ -12,7 +12,7 @@ icon: folder
 
 [](launchpad.md)
 
-<figure><img src="../../assets/656736765ace1408c4a10aff.png" alt=""><figcaption><p></p></figcaption></figure>
+<figure><img src="../../assets/4c7c5f531d7f5caefa94f4a9.webp" alt=""><figcaption><p></p></figcaption></figure>
 
 ## 
 
@@ -40,7 +40,7 @@ icon: folder
 
  ****  **** 30 
 
-<figure><img src="../../assets/37cc03ba76b66cbe3e91c549.png" alt=""><figcaption><p> → </p></figcaption></figure>
+<figure><img src="../../assets/bfeaa1379836e2c7eb5d50da.webp" alt=""><figcaption><p> → </p></figcaption></figure>
 
 {% hint style="warning" %}
 **** 

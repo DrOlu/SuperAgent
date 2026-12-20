@@ -90,10 +90,15 @@ function tarballUrl(pkg, version) {
  * (`^X.Y.Z` is the only form it ships). Keeps the vendored koffi in lockstep
  * with what `npm i neuralos` would install, without hardcoding a second pin.
  */
+// On Windows npm is a .cmd shim, which cannot be spawned without a shell.
+const NPM_OPTS = { shell: process.platform === 'win32' }
+
 function resolveKoffiVersion() {
   try {
-    const range = JSON.parse(sh('npm', ['view', `neuralos@${NEURALOS_VERSION}`, 'dependencies.koffi', '--json']))
-    const versions = JSON.parse(sh('npm', ['view', 'koffi', 'versions', '--json']))
+    const range = JSON.parse(
+      sh('npm', ['view', `neuralos@${NEURALOS_VERSION}`, 'dependencies.koffi', '--json'], NPM_OPTS)
+    )
+    const versions = JSON.parse(sh('npm', ['view', 'koffi', 'versions', '--json'], NPM_OPTS))
     const m = /^\^?(\d+)\.(\d+)\.(\d+)$/.exec(String(range).trim())
     if (!m) throw new Error(`unsupported koffi range: ${range}`)
     const [, maj, min, pat] = m.map(Number)
@@ -132,7 +137,9 @@ function dirSize(dir) {
 
 function extractInto(tgz, dest) {
   mkdirSync(dest, { recursive: true })
-  sh('tar', ['-xzf', tgz, '-C', dest]) // yields <dest>/package/...
+  // A relative archive path, read from inside the destination: GNU tar on
+  // Windows reads a drive letter in the archive argument as a remote host.
+  sh('tar', ['-xzf', path.relative(dest, tgz)], { cwd: dest }) // yields <dest>/package/...
 }
 
 function copyFromPackage(srcPkg, entries, dest) {

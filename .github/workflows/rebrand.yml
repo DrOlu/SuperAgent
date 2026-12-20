@@ -133,6 +133,7 @@ jobs:
           cp /tmp/seed/scripts/generate_icons.sh scripts/generate_icons.sh
           cp /tmp/seed/scripts/superagent-ui-overlay.sh scripts/superagent-ui-overlay.sh
           cp /tmp/seed/scripts/check-packaging-closure.mjs scripts/check-packaging-closure.mjs
+          cp /tmp/seed/scripts/superagent-brand-sweep.py scripts/superagent-brand-sweep.py
           cp /tmp/seed/scripts/check-migration-redates.py scripts/check-migration-redates.py
           cp /tmp/seed/scripts/vendor-neuralos-engine.mjs scripts/vendor-neuralos-engine.mjs
           chmod +x scripts/generate_icons.sh scripts/superagent-ui-overlay.sh scripts/check-packaging-closure.mjs

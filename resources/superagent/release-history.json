@@ -1,9 +1,5 @@
 [
   {
-    "version": "2.2.73",
-    "releaseNotes": "<!--LANG:en-->\nSuperAgent — rebranded and maintained by Hyperspace Technologies.\nBuilt from an open-source AI assistant codebase under its original license.\n\n<!--LANG:zh-CN-->\nSuperAgent — rebranded and maintained by Hyperspace Technologies.\nBuilt from an open-source AI assistant codebase under its original license.\n\n<!--LANG:END-->\n"
-  },
-  {
     "version": "2.2.9",
     "releaseNotes": "<!--LANG:en-->\nSuperAgent 2.2.9 - Bug fixes\n\n🐛 Bug Fixes\n- [Chat] When an assistant has no default model, you can now send or regenerate replies with the model you select.\n- [Backup] Nutstore now lists folders beyond the first page when you choose a backup directory.\n- [Knowledge] Long webpage snapshot names no longer end in a broken character when shortened.\n- [Notes] Cancelling an image upload or choosing a different image no longer inserts the previous image when it finishes loading.\n- [Notes] Tab and Shift+Tab now move focus out of the table action menu.\n- [Notes] Turkish command searches now match words containing a dotted capital İ.\n- [Markdown] Single-line `$$...$$` formulas now render as display math in task lists marked with an uppercase X or a tab.\n- [API Gateway] Chat Completions now accepts PDF attachments whose data URLs omit the media type.\n- [Profile] The avatar picker no longer closes immediately when reopened.\n\n<!--LANG:zh-CN-->\nSuperAgent 2.2.9 - \n\n🐛 \n- [] \n- [] \n- [] \n- [] \n- []  Tab  Shift+Tab \n- []  İ \n- [Markdown]  X  `$$...$$` \n- [API ] Chat Completions  URL  PDF \n- [] \n<!--LANG:END-->"
   },

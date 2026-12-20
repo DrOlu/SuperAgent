@@ -19,19 +19,7 @@ import {
   CHERRYAI_DEFAULT_UNIQUE_MODEL_ID,
   CHERRYAI_PROVIDER_ID
 } from '@shared/data/presets/cherryai'
-import { createUniqueModelId, ENDPOINT_TYPE } from '@shared/data/types/model'
-
-/**
- * FORK-OWNED TEST — preserved across upstream syncs by
- * .github/workflows/sync-and-release.yml ("Save preserved files" →
- * "Replace tree with upstream"). Upstream's copy of this suite expects
- * default-model preferences to be strictly preserved, but SuperAgent's
- * seeder deliberately repoints preferences whose target model row no
- * longer exists (the legacy "qwen" 403 fix — see
- * repointDeadDefaultModelPreferencesTx). This version asserts the fork's
- * semantics: live references are preserved, dead ones are repointed to
- * the gateway default.
- */
+import { ENDPOINT_TYPE } from '@shared/data/types/model'
 
 describe('CherryAiDefaultModelSeeder', () => {
   const dbh = setupTestDatabase()
@@ -86,41 +74,30 @@ describe('CherryAiDefaultModelSeeder', () => {
     })
   })
 
-  it('does not overwrite preferences referencing an existing model, repoints dead ones', async () => {
-    // Seed the provider + default model first so the extra row below can
-    // satisfy the user_provider FK.
-    new CherryAiDefaultModelSeeder().run(dbh.db)
-
-    // A preference pointing at a model row that EXISTS must be left alone.
-    const aliveUniqueModelId = createUniqueModelId(CHERRYAI_PROVIDER_ID, 'typesafe/other-router')
-    await dbh.db.insert(userModelTable).values({
-      id: aliveUniqueModelId,
-      providerId: CHERRYAI_PROVIDER_ID,
-      modelId: 'typesafe/other-router',
-      name: 'Other Router',
-      capabilities: [],
-      supportsStreaming: true,
-      orderKey: generateOrderKeyBetween(null, null)
-    })
-
-    // Repoint the just-seeded preferences at our test values: one alive,
-    // two dangling (model rows gone — e.g. the legacy "qwen" removed by
-    // the 403 fix, or a synced model that disappeared — must be repointed
-    // to the always-valid gateway default).
-    const setPreference = (key: string, value: string) =>
-      dbh.db
-        .update(preferenceTable)
-        .set({ value })
-        .where(and(eq(preferenceTable.scope, 'default'), eq(preferenceTable.key, key)))
-    await setPreference('chat.default_model_id', aliveUniqueModelId)
-    await setPreference('feature.quick_assistant.model_id', 'openai::gpt-4o')
-    await setPreference('feature.translate.model_id', 'google::gemini-2.5-flash')
+  it('does not overwrite existing non-empty default model preferences', async () => {
+    await dbh.db.insert(preferenceTable).values([
+      {
+        scope: 'default',
+        key: 'chat.default_model_id',
+        value: 'openai::gpt-4o'
+      },
+      {
+        scope: 'default',
+        key: 'feature.quick_assistant.model_id',
+        value: 'anthropic::claude-3-haiku'
+      },
+      {
+        scope: 'default',
+        key: 'feature.translate.model_id',
+        value: 'google::gemini-2.5-flash'
+      }
+    ])
 
     new CherryAiDefaultModelSeeder().run(dbh.db)
 
-    expect(await readPreferenceValue('chat.default_model_id')).toBe(aliveUniqueModelId)
-    expect(await readPreferenceValue('feature.quick_assistant.model_id')).toBe(CHERRYAI_DEFAULT_UNIQUE_MODEL_ID)
-    expect(await readPreferenceValue('feature.translate.model_id')).toBe(CHERRYAI_DEFAULT_UNIQUE_MODEL_ID)
+    expect(await readPreferenceValue('chat.default_model_id')).toBe('openai::gpt-4o')
+    expect(await readPreferenceValue('feature.quick_assistant.model_id')).toBe('anthropic::claude-3-haiku')
+    expect(await readPreferenceValue('feature.translate.model_id')).toBe('google::gemini-2.5-flash')
   })
 
   it('preserves existing null default model preferences', async () => {
@@ -178,6 +155,39 @@ describe('CherryAiDefaultModelSeeder', () => {
 
     expect(provider?.name).toBe('Renamed CherryAI')
     expect(model?.id).toBe(CHERRYAI_DEFAULT_UNIQUE_MODEL_ID)
+  })
+
+  it('re-enables disabled managed Cherry providers without touching other providers', async () => {
+    const firstKey = generateOrderKeyBetween(null, null)
+    const secondKey = generateOrderKeyBetween(firstKey, null)
+    const thirdKey = generateOrderKeyBetween(secondKey, null)
+    await dbh.db.insert(userProviderTable).values([
+      { providerId: CHERRYAI_PROVIDER_ID, name: 'Renamed CherryAI', isEnabled: false, orderKey: firstKey },
+      { providerId: CHERRY_CLOUD_PROVIDER_ID, name: 'CherryAI', isEnabled: false, orderKey: secondKey },
+      { providerId: 'deepseek', name: 'DeepSeek', isEnabled: false, orderKey: thirdKey }
+    ])
+
+    new CherryAiDefaultModelSeeder().run(dbh.db)
+
+    const providers = await dbh.db
+      .select({
+        providerId: userProviderTable.providerId,
+        name: userProviderTable.name,
+        isEnabled: userProviderTable.isEnabled
+      })
+      .from(userProviderTable)
+    const byId = new Map(providers.map((provider) => [provider.providerId, provider]))
+
+    expect(byId.get(CHERRYAI_PROVIDER_ID)).toEqual({
+      providerId: CHERRYAI_PROVIDER_ID,
+      name: 'Renamed CherryAI',
+      isEnabled: true
+    })
+    expect(byId.get(CHERRY_CLOUD_PROVIDER_ID)?.isEnabled).toBe(true)
+    expect(byId.get('deepseek')?.isEnabled).toBe(false)
+    expect(mockMainLoggerService.warn).toHaveBeenCalledWith('Self-healed disabled managed Cherry providers', {
+      providerIds: expect.arrayContaining([CHERRYAI_PROVIDER_ID, CHERRY_CLOUD_PROVIDER_ID])
+    })
   })
 
   async function insertDefaultModel(contextWindow: number | null) {

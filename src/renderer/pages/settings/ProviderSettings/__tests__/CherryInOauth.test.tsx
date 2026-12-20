@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { oauthWithCherryIn } from '@renderer/services/oauth'
 import { popup } from '@renderer/services/popup'
 import { toast } from '@renderer/services/toast'
+import { IpcError } from '@shared/ipc/errors/IpcError'
+import { oauthErrorCodes } from '@shared/ipc/errors/oauth'
 
 import CherryInOauth from '../ProviderSpecific/CherryInOauth'
 
@@ -34,7 +36,8 @@ const DEFAULT_BALANCE = {
 
 const TOPPED_UP_BALANCE = { ...DEFAULT_BALANCE, balance: 256 }
 
-vi.mock('@renderer/services/oauth', () => ({
+vi.mock('@renderer/services/oauth', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   oauthWithCherryIn: vi.fn()
 }))
 
@@ -91,7 +94,7 @@ describe('CherryInOauth', () => {
     expect(screen.getByText('siin@gmail.com')).toBeInTheDocument()
     expect(screen.getByText('Pro')).toBeInTheDocument()
     expect(screen.getByText('$128.50')).toBeInTheDocument()
-    expect(screen.getByText(/superagent\.ng/)).toBeInTheDocument()
+    expect(screen.getByText(/open\.cherryin\.ai/)).toBeInTheDocument()
   })
 
   it('keeps balance fetch failures quiet and shows the empty balance state', async () => {
@@ -123,65 +126,89 @@ describe('CherryInOauth', () => {
     expect(screen.getByText('-')).toBeInTheDocument()
   })
 
-  it('renders the logged-out card when there is no OAuth token', () => {
+  it('offers key setup when authorization succeeds with no API keys', async () => {
+    let authorized = false
+    oauthWithCherryInMock.mockImplementationOnce(async () => {
+      authorized = true
+      return ''
+    })
+    ipcApiRequestMock.mockImplementation((route: string) => {
+      if (route === 'oauth.has_token') return Promise.resolve(authorized)
+      if (route === 'cherryin.get_balance') return Promise.resolve(DEFAULT_BALANCE)
+      return Promise.resolve(undefined)
+    })
     useProviderMock.mockReturnValue({
-      provider: {
-        id: 'cherryin',
-        name: 'CherryIN',
-        apiKeys: [],
-        isEnabled: true
-      },
+      provider: { id: 'cherryin', name: 'CherryIN', apiKeys: [], isEnabled: true },
       updateProvider: vi.fn(),
       addApiKey: vi.fn(),
       deleteApiKey: vi.fn()
     })
-    ipcApiRequestMock.mockImplementation((route: string) =>
-      route === 'oauth.has_token' ? Promise.resolve(false) : Promise.resolve(undefined)
-    )
-
+    const user = userEvent.setup()
     render(<CherryInOauth providerId="cherryin" />)
 
-    const loginButton = screen.getByRole('button', { name: /Obtain API Key/i })
-    const tagline = screen.getByText(/登录后即可使用所有模型服务|all model services/i)
+    await user.click(await screen.findByRole('button', { name: /CherryIN|授权/i }))
 
-    expect(loginButton).toBeInTheDocument()
-    expect(screen.getByTestId('cherryin-avatar')).toBeInTheDocument()
-    expect(tagline.compareDocumentPosition(loginButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(await screen.findByText(/No API key is available|没有可用的 API Key/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /退出登录|Logout/i })).toBeEnabled()
+    expect(toast.error).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: /Get API Key|获取密钥/i }))
+    expect(ipcApiRequestMock).toHaveBeenCalledWith(
+      'system.shell.open_external_website',
+      'https://open.cherryin.ai/console/token'
+    )
   })
 
-  it('opens the Paystack key purchase page for a preset-derived CherryIN provider without starting OAuth', async () => {
-    const openSpy = vi.spyOn(window, 'open').mockReturnValue(null)
+  it('cancels a preset-derived CherryIN login through its registered OAuth provider', async () => {
+    let rejectSignIn: (error: unknown) => void = () => {}
+    oauthWithCherryInMock.mockImplementationOnce(
+      () =>
+        new Promise<string>((_resolve, reject) => {
+          rejectSignIn = reject
+        })
+    )
     useProviderMock.mockReturnValue({
       provider: { id: 'custom-cherryin', presetProviderId: 'cherryin', name: 'CherryIN', apiKeys: [], isEnabled: true },
       updateProvider: vi.fn(),
       addApiKey: vi.fn(),
       deleteApiKey: vi.fn()
     })
-    ipcApiRequestMock.mockImplementation((route: string) =>
-      route === 'oauth.has_token' ? Promise.resolve(false) : Promise.resolve(undefined)
-    )
+    ipcApiRequestMock.mockImplementation((route: string, input?: { providerId?: string }) => {
+      if (route === 'oauth.has_token') return Promise.resolve(false)
+      if (route === 'oauth.cancel_sign_in' && input?.providerId === 'cherryin') {
+        rejectSignIn(new IpcError(oauthErrorCodes.SIGN_IN_CANCELLED))
+        return Promise.resolve(undefined)
+      }
+      return Promise.resolve(undefined)
+    })
     const user = userEvent.setup()
 
     render(<CherryInOauth providerId="custom-cherryin" />)
 
-    const loginButton = screen.getByRole('button', { name: /Obtain API Key/i })
+    const loginButton = await screen.findByRole('button', { name: /CherryIN|授权/i })
     await user.click(loginButton)
 
-    await waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://paystack.com/buy/reactor-api-key', '_blank'))
-    expect(oauthWithCherryInMock).not.toHaveBeenCalled()
-    expect(ipcApiRequestMock).not.toHaveBeenCalledWith(
-      'oauth.cancel_sign_in',
-      expect.objectContaining({ providerId: 'cherryin' })
-    )
-    expect(loginButton).toBeEnabled()
-    expect(screen.queryByRole('button', { name: /取消|Cancel/i })).not.toBeInTheDocument()
+    expect(loginButton).toBeDisabled()
+    const cancelButton = screen.getByRole('button', { name: /取消|Cancel/i })
+    expect(cancelButton).toBeEnabled()
+    expect(oauthWithCherryInMock).toHaveBeenCalledWith(expect.any(Function), {
+      oauthServer: 'https://open.cherryin.ai',
+      requestId: expect.any(String)
+    })
+
+    const requestId = oauthWithCherryInMock.mock.calls[0][1].requestId
+    await user.click(cancelButton)
+
+    await waitFor(() => expect(loginButton).toBeEnabled())
+    expect(ipcApiRequestMock).toHaveBeenCalledWith('oauth.has_token', { providerId: 'cherryin' })
+    expect(ipcApiRequestMock).toHaveBeenCalledWith('oauth.cancel_sign_in', {
+      providerId: 'cherryin',
+      requestId
+    })
     expect(toast.error).not.toHaveBeenCalled()
-    openSpy.mockRestore()
   })
 
-  it('keeps the login action available without reporting an OAuth error after the purchase page opens', async () => {
+  it('restores the login action and reports an OAuth failure', async () => {
     oauthWithCherryInMock.mockRejectedValueOnce(new Error('login failed'))
-    const openSpy = vi.spyOn(window, 'open').mockReturnValue(null)
     useProviderMock.mockReturnValue({
       provider: { id: 'cherryin', name: 'CherryIN', apiKeys: [], isEnabled: true },
       updateProvider: vi.fn(),
@@ -195,15 +222,12 @@ describe('CherryInOauth', () => {
 
     render(<CherryInOauth providerId="cherryin" />)
 
-    const loginButton = screen.getByRole('button', { name: /Obtain API Key/i })
+    const loginButton = await screen.findByRole('button', { name: /CherryIN|授权/i })
     await user.click(loginButton)
 
-    await waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://paystack.com/buy/reactor-api-key', '_blank'))
-    expect(oauthWithCherryInMock).not.toHaveBeenCalled()
-    expect(toast.error).not.toHaveBeenCalled()
+    await waitFor(() => expect(toast.error).toHaveBeenCalled())
     expect(loginButton).toBeEnabled()
     expect(screen.queryByRole('button', { name: /取消|Cancel/i })).not.toBeInTheDocument()
-    openSpy.mockRestore()
   })
 
   it('logs out and removes every OAuth-labelled key after confirmation', async () => {

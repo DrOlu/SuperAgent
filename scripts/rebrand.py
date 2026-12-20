@@ -1286,14 +1286,21 @@ def apply_neuralos_integration():
         ],
     )
 
-    # 3. approval policy: server const + entries (admin asks even under Full Access)
+    # 3. approval policy: server id + entries (admin asks even under Full Access).
+    #    Upstream moved the server list into a shared module on 2026-12-17; the
+    #    approval entries still live in the policy registry.
     patch_file(
-        "src/main/ai/toolApproval/builtinToolPolicyRegistry.ts",
+        "src/shared/ai/tools/cherryToolIdentity.ts",
         [
             (
                 "  ASSISTANT: 'assistant',\n  ASSISTANT_FILES: 'assistant-files'",
                 "  ASSISTANT: 'assistant',\n  ASSISTANT_FILES: 'assistant-files',\n  NEURALOS: 'neuralos'",
             ),
+        ],
+    )
+    patch_file(
+        "src/main/ai/toolApproval/builtinToolPolicyRegistry.ts",
+        [
             (
                 "  assistantSaveAttachment: tool(CHERRY_MCP_SERVER.ASSISTANT_FILES, SAVE_ATTACHMENT_TOOL_NAME, 'required')",
                 "  assistantSaveAttachment: tool(CHERRY_MCP_SERVER.ASSISTANT_FILES, SAVE_ATTACHMENT_TOOL_NAME, 'required'),\n"
@@ -1579,9 +1586,9 @@ def apply_neuralos_integration():
             "settings catalog has no neuralos preset",
         ),
         (
-            "src/main/ai/toolApproval/builtinToolPolicyRegistry.ts",
+            "src/shared/ai/tools/cherryToolIdentity.ts",
             "NEURALOS: 'neuralos'",
-            "builtin tool policies have no neuralos entries",
+            "the Cherry MCP server list has no neuralos entry",
         ),
         (
             "src/main/ai/toolApproval/builtinToolPolicyRegistry.ts",

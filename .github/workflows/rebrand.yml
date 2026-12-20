@@ -239,7 +239,7 @@ jobs:
           echo "--- registration patches (each grep must find >=1 or the step fails) ---"
           grep -c "BuiltinMcpServerNames.neuralos" src/main/ai/mcp/servers/factory.ts
           grep -c "neuralos: '@cherry/neuralos'" src/shared/utils/mcp.ts
-          grep -c "NEURALOS: 'neuralos'" src/main/ai/toolApproval/builtinToolPolicyRegistry.ts
+          grep -c "NEURALOS: 'neuralos'" src/shared/ai/tools/cherryToolIdentity.ts
           grep -c "BuiltinMcpServerNames.neuralos" src/shared/data/presets/mcpServers.ts
           echo "--- neuralOS unit tests present ---"
           ls src/main/ai/mcp/servers/__tests__/neuralos.test.ts

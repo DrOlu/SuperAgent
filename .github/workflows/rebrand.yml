@@ -92,6 +92,13 @@ jobs:
           if [ -f resources/neuralos/README.md ]; then
             cp resources/neuralos/README.md /tmp/seed/neuralos-resources/
           fi
+          mkdir -p /tmp/seed/neuralos-resources/docs /tmp/seed/neuralos-resources/scripts
+          if [ -d resources/neuralos/docs ]; then
+            cp -a resources/neuralos/docs/. /tmp/seed/neuralos-resources/docs/
+          fi
+          if [ -d resources/neuralos/scripts ]; then
+            cp -a resources/neuralos/scripts/. /tmp/seed/neuralos-resources/scripts/
+          fi
           # SuperAgent UI theme (re-applied by the overlay script after the wipe)
           mkdir -p /tmp/seed/ui/gellix-fonts /tmp/seed/ui/styles /tmp/seed/ui/brand-contract /tmp/seed/ui/brand-gradient
           mkdir -p /tmp/seed/ui/brand-sweep
@@ -195,6 +202,16 @@ jobs:
           if [ -f /tmp/seed/neuralos-resources/README.md ]; then
             cp /tmp/seed/neuralos-resources/README.md resources/neuralos/
           fi
+          mkdir -p resources/neuralos/docs resources/neuralos/scripts
+          if [ -d /tmp/seed/neuralos-resources/docs ] && [ "$(ls -A /tmp/seed/neuralos-resources/docs 2>/dev/null)" ]; then
+            cp -a /tmp/seed/neuralos-resources/docs/. resources/neuralos/docs/
+          fi
+          if [ -d /tmp/seed/neuralos-resources/scripts ] && [ "$(ls -A /tmp/seed/neuralos-resources/scripts 2>/dev/null)" ]; then
+            cp -a /tmp/seed/neuralos-resources/scripts/. resources/neuralos/scripts/
+          fi
+          # The in-app manual must ship: fail loudly instead of trusting the restore.
+          test -f resources/neuralos/docs/index.json \
+            || { echo "FATAL: resources/neuralos/docs/index.json missing after restore — the manual would not ship"; exit 1; }
 
       - name: Run rebrand script
         run: python3 scripts/rebrand.py .

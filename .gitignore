@@ -111,6 +111,5 @@ YOUR_MEMORY_FILE_PATH
 /native/external-app/build/
 
 # neuralOS engine payload: vendored from the neuralos npm package at build
-# time by scripts/vendor-neuralos-engine.mjs (release workflows run it before
-# electron-builder); never committed.
+# time by scripts/vendor-neuralos-engine.mjs; never committed.
 resources/neuralos/engine/

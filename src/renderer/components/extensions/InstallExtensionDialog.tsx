@@ -365,7 +365,7 @@ export function InstallExtensionDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         size="lg"
-        className="flex max-h-[calc(100dvh-2rem)] flex-col"
+        className="flex max-h-[calc(100dvh-2rem)] flex-col gap-3 p-3 sm:gap-4 sm:p-5"
         closeLabel={t('common.close')}
         closeOnOverlayClick={!installing && !loading}
         data-testid="install-extension-dialog">
@@ -380,21 +380,20 @@ export function InstallExtensionDialog({
           </DialogHeader>
         ) : preview ? (
           <PluginInstallReviewHeader preview={preview} />
-        ) : (
-          <DialogHeader>
-            <DialogTitle>
-              {isSkillScope ? t('extensions.install.skill.title') : t('extensions.install.title')}
-            </DialogTitle>
-            <DialogDescription>
-              {isSkillScope ? t('extensions.install.skill.description') : t('extensions.install.description')}
-            </DialogDescription>
-          </DialogHeader>
-        )}
+        ) : null}
 
         {!preview ? (
-          <ScrollArea className="-m-1 min-h-0" contentProps={{ className: 'flex flex-col gap-4 p-1 pr-3' }}>
+          <ScrollArea className="-m-1 mr-6 min-h-0" contentProps={{ className: 'flex flex-col gap-4 p-1 pr-3' }}>
+            <DialogHeader>
+              <DialogTitle>
+                {isSkillScope ? t('extensions.install.skill.title') : t('extensions.install.title')}
+              </DialogTitle>
+              <DialogDescription>
+                {isSkillScope ? t('extensions.install.skill.description') : t('extensions.install.description')}
+              </DialogDescription>
+            </DialogHeader>
             <Tabs variant="line" value={sourceTab} onValueChange={handleTabChange}>
-              <TabsList className="w-full border-b border-border-subtle">
+              <TabsList className="w-full flex-wrap border-b border-border-subtle">
                 <TabsTrigger value="url" className="gap-1.5">
                   <Globe className="size-3.5" />
                   <span>{t('settings.plugins.sourceUrl')}</span>
@@ -427,7 +426,7 @@ export function InstallExtensionDialog({
                   }}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="min-w-0 text-xs text-muted-foreground">
                     {parsedSkillUrl
                       ? t('extensions.install.detected_skill_url', { source: parsedSkillUrl.sourceRegistry })
                       : t('extensions.install.url_hint')}
@@ -437,12 +436,12 @@ export function InstallExtensionDialog({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-8 px-1.5 text-xs text-muted-foreground hover:text-foreground"
+                      className="h-auto min-h-8 max-w-full min-w-0 shrink justify-start px-1.5 py-1 text-start text-xs wrap-anywhere whitespace-normal text-muted-foreground hover:text-foreground"
                       onClick={() => {
                         handleOpenChange(false)
                         onOpenSkillRegistries()
                       }}>
-                      <span>{t('extensions.install.browse_skill_registries')}</span>
+                      <span className="min-w-0">{t('extensions.install.browse_skill_registries')}</span>
                       <ExternalLink className="size-3" />
                     </Button>
                   )}

@@ -90,7 +90,7 @@
   "settings.worktree.root_dir.description": " ~/.superagent/worktrees",
   "settings.worktree.root_dir.label": "",
   "settings.worktree.root_dir.placeholder": "~/.superagent/worktrees",
-  "sidebar.badge.worktree.label": "Worktree",
+  "sidebar.badge.worktree.label": "",
   "workspace.source.git_clone.branch_label": "",
   "workspace.source.git_clone.branch_placeholder": "",
   "workspace.source.git_clone.error.branch_not_found": "“{{branch}}”",

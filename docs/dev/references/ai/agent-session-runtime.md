@@ -266,7 +266,11 @@ set so never-used bindings leave no stale relation behind; binding is a flag on
 the link, so several tasks can bind one conversation. `agent_session.task_id` marks only
 a task's background run sessions. Session lists tell conversations apart by type alone,
 so desktop DataApi and remote lists show every conversation, task-linked or not, with
-background exclusion and pin ordering.
+background exclusion and pin ordering. The desktop sidebar and single-Agent panel
+each remember their own source, status and workspace filters. Both hide task-linked
+conversations by default, including manually bound conversations and retained results.
+A task link takes precedence over a channel link, followed by imported and ordinary
+conversations. These view filters leave history, search and direct navigation unchanged.
 
 Remote session discovery also accepts an optional `taskId`. The task owner checks
 visibility and Agent ownership before querying the task's conversation links.
@@ -622,6 +626,11 @@ and exposes the session tools below:
   existing user `workspace_id`, with one durable completion request;
 - `session_send` — send one-way or request an asynchronous terminal completion;
 - `session_deliveries` — inspect incoming and outgoing request/result state.
+
+An active headless turn can call `agent_list` and inspect the current Session's incoming
+and outgoing deliveries with `session_deliveries`. It can use `delegation_cancel` only
+for requests that this Session delegated, and never during a read-only event. Listing,
+searching or reading other Sessions still requires an interactive turn.
 
 `session_send` has one asynchronous contract:
 

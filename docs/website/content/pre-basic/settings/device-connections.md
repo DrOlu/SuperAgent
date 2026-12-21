@@ -6,7 +6,7 @@ icon: monitor-smartphone
 
 ****  SuperAgent [](../../mobile/remote-chat.md)[](../../mobile/desktop-sync.md)
 
- ` → ` ****  **** 
+ **** ` → ` ****  **** 
 
 {% hint style="info" %}
  **v2.2.7**  / VPN  v2.2.7  v0.7.0 
@@ -66,7 +66,7 @@ icon: monitor-smartphone
 
  ****  Relay 
 
-<figure><img src="../../assets/0dac245eeee278eb81ff424b.webp" alt=" →  Cherry Relay Relay  iPhone"><figcaption><p> Cherry Relay  Relay </p></figcaption></figure>
+<figure><img src="../../assets/0dac245eeee278eb81ff424b.webp" alt=" Cherry Relay Relay  iPhone"><figcaption><p> Cherry Relay  Relay </p></figcaption></figure>
 
 ## 
 

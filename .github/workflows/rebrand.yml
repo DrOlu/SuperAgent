@@ -92,6 +92,13 @@ jobs:
           if [ -f resources/neuralos/README.md ]; then
             cp resources/neuralos/README.md /tmp/seed/neuralos-resources/
           fi
+          mkdir -p /tmp/seed/neuralos-resources/docs /tmp/seed/neuralos-resources/scripts
+          if [ -d resources/neuralos/docs ]; then
+            cp -a resources/neuralos/docs/. /tmp/seed/neuralos-resources/docs/
+          fi
+          if [ -d resources/neuralos/scripts ]; then
+            cp -a resources/neuralos/scripts/. /tmp/seed/neuralos-resources/scripts/
+          fi
           # SuperAgent UI theme (re-applied by the overlay script after the wipe)
           mkdir -p /tmp/seed/ui/gellix-fonts /tmp/seed/ui/styles /tmp/seed/ui/brand-contract /tmp/seed/ui/brand-gradient
           mkdir -p /tmp/seed/ui/brand-sweep
@@ -133,7 +140,9 @@ jobs:
           cp /tmp/seed/scripts/generate_icons.sh scripts/generate_icons.sh
           cp /tmp/seed/scripts/superagent-ui-overlay.sh scripts/superagent-ui-overlay.sh
           cp /tmp/seed/scripts/check-packaging-closure.mjs scripts/check-packaging-closure.mjs
+          cp /tmp/seed/scripts/superagent-brand-sweep.py scripts/superagent-brand-sweep.py
           cp /tmp/seed/scripts/check-migration-redates.py scripts/check-migration-redates.py
+          cp /tmp/seed/scripts/vendor-neuralos-engine.mjs scripts/vendor-neuralos-engine.mjs
           chmod +x scripts/generate_icons.sh scripts/superagent-ui-overlay.sh scripts/check-packaging-closure.mjs
           # SuperAgent UI theme files (whole-file restorations; the overlay
           # script re-applies the in-place token edits after the rebrand)
@@ -193,6 +202,16 @@ jobs:
           if [ -f /tmp/seed/neuralos-resources/README.md ]; then
             cp /tmp/seed/neuralos-resources/README.md resources/neuralos/
           fi
+          mkdir -p resources/neuralos/docs resources/neuralos/scripts
+          if [ -d /tmp/seed/neuralos-resources/docs ] && [ "$(ls -A /tmp/seed/neuralos-resources/docs 2>/dev/null)" ]; then
+            cp -a /tmp/seed/neuralos-resources/docs/. resources/neuralos/docs/
+          fi
+          if [ -d /tmp/seed/neuralos-resources/scripts ] && [ "$(ls -A /tmp/seed/neuralos-resources/scripts 2>/dev/null)" ]; then
+            cp -a /tmp/seed/neuralos-resources/scripts/. resources/neuralos/scripts/
+          fi
+          # The in-app manual must ship: fail loudly instead of trusting the restore.
+          test -f resources/neuralos/docs/index.json \
+            || { echo "FATAL: resources/neuralos/docs/index.json missing after restore — the manual would not ship"; exit 1; }
 
       - name: Run rebrand script
         run: python3 scripts/rebrand.py .
@@ -238,7 +257,7 @@ jobs:
           echo "--- registration patches (each grep must find >=1 or the step fails) ---"
           grep -c "BuiltinMcpServerNames.neuralos" src/main/ai/mcp/servers/factory.ts
           grep -c "neuralos: '@cherry/neuralos'" src/shared/utils/mcp.ts
-          grep -c "NEURALOS: 'neuralos'" src/main/ai/toolApproval/builtinToolPolicyRegistry.ts
+          grep -c "NEURALOS: 'neuralos'" src/shared/ai/tools/cherryToolIdentity.ts
           grep -c "BuiltinMcpServerNames.neuralos" src/shared/data/presets/mcpServers.ts
           echo "--- neuralOS unit tests present ---"
           ls src/main/ai/mcp/servers/__tests__/neuralos.test.ts
@@ -323,38 +342,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         shell: bash
-      - name: Download neuralOS engine + weights
+      - name: Vendor neuralOS engine (neuralos npm package)
         shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p resources/neuralos
-          # Pinned to the last Cactus needle3 revision that still bundles the
-          # standalone CLI engines (macos-arm64/needle, linux-x86_64/needle,
-          # windows-x86_64/needle.exe, ...). The Nov 5 2025 repo cleanup removed
-          # the platform binary directories from resolve/main, which broke every
-          # release build from Nov 9 onward (404 at the engine download step).
-          # The app (neuralosRuntime.ts) still executes the engine as a CLI:
-          #   engine --model <weights> --tools <menu> --prompt <question>
-          # Migrating to the bundled `neuralos` npm package (v3.10.2+) is an
-          # app-code migration (shared-lib/koffi contract, different CLI flags)
-          # and must be done in src/main/ai/mcp/servers/neuralos first. Until
-          # then, keep the pinned revision; it is static and immutable.
-          BASE="https://huggingface.co/Cactus-Compute/needle3/resolve/d6c7d6a2e9655505e0f8e23339356dd1705900eb"
-          curl -fsSL --retry 3 -o resources/neuralos/needle3.cact "$BASE/needle3.cact"
-          case "${{ matrix.target }}" in
-            mac)
-              curl -fsSL --retry 3 -o resources/neuralos/engine-macos-arm64 "$BASE/macos-arm64/needle"
-              ;;
-            linux)
-              curl -fsSL --retry 3 -o resources/neuralos/engine-linux-x86_64 "$BASE/linux-x86_64/needle"
-              curl -fsSL --retry 3 -o resources/neuralos/engine-linux-arm64 "$BASE/linux-arm64/needle"
-              ;;
-            win)
-              curl -fsSL --retry 3 -o resources/neuralos/engine-windows-x86_64.exe "$BASE/windows-x86_64/needle.exe"
-              curl -fsSL --retry 3 -o resources/neuralos/engine-windows-arm64.exe "$BASE/windows-arm64/needle.exe"
-              ;;
-          esac
-          ls -la resources/neuralos/
+        run: node scripts/vendor-neuralos-engine.mjs
 
       - name: Run neuralOS unit tests
         if: matrix.os == 'ubuntu-latest'
@@ -388,11 +378,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          found=$(find dist -type d -name neuralos 2>/dev/null | head -1)
-          echo "neuralos resources at: ${found:-NOT FOUND}"
+          found=$(find dist -type d -path "*neuralos/engine" 2>/dev/null | head -1)
+          echo "neuralos engine at: ${found:-NOT FOUND}"
           [ -n "$found" ]
-          ls -la "$found"
-          test -f "$found/needle3.cact"
+          ls -la "$found/node_modules"
+          test -f "$found/node_modules/neuralos/cli.js"
+          [ -n "$(find "$found/node_modules" -maxdepth 1 -type d -name 'neuralos-*')" ]
+          test -n "$(find "$found/node_modules" -name 'needle3.cact')"
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:

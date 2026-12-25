@@ -1459,6 +1459,24 @@ def apply_neuralos_integration():
             ],
         )
 
+    # 9. .gitignore — the vendored neuralOS engine is created at build time by
+    #    scripts/vendor-neuralos-engine.mjs. Every sync restores upstream's
+    #    .gitignore, which has no rule for it.
+    _gitignore = os.path.join(ROOT, ".gitignore")
+    _engine_rule = "resources/neuralos/engine/"
+    if os.path.exists(_gitignore):
+        with open(_gitignore, "r", encoding="utf-8") as f:
+            _ignore = f.read()
+        if _engine_rule not in _ignore:
+            with open(_gitignore, "a", encoding="utf-8") as f:
+                f.write(
+                    "\n# neuralOS engine payload: vendored from the neuralos npm package at build\n"
+                    "# time by scripts/vendor-neuralos-engine.mjs; never committed.\n"
+                    + _engine_rule
+                    + "\n"
+                )
+            patches.append(".gitignore: vendored neuralOS engine ignored")
+
     # 7. tsconfig.web.json — upstream includes tests/__mocks__/**/* in the
     #    renderer typecheck project but declares no @main/* alias there, so
     #    main-process mocks (tests/__mocks__/main) fail TS2307 and break
